@@ -5,7 +5,7 @@
 **Transition-Enhanced Multi-agent reinforcement learning with Entity Representations**
 
 論文 *Joint State-Transition Guidance for Cooperative Multi-Agent Reinforcement Learning from Action-Free Demonstrations* の公式コードです。
-著者は Baofeng Zhang、Keisuke Fujii。論文は現在査読中です。
+著者は Baofeng Zhang、Keisuke Fujii。論文は現在査読中です。コードは順次整理して公開しています（[公開状況](#公開状況)参照）。
 
 [プロジェクトページ](https://zhbf.github.io/temer/?lang=ja)
 
@@ -67,7 +67,7 @@ $$r_t^i = \bar r_t^{\mathrm{env}} + \alpha\,\eta_H\, m_t^i\, r_t^{\mathrm{imit}}
 
 ## 公開状況
 
-コードは段階的に公開します。現在公開しているコードで MPE2 のタスクにおいて MAPPO と TEMER を実行できます。
+現在公開しているコードで MPE2 のタスクにおいて MAPPO と TEMER を実行できます。
 
 | コンポーネント | 状況 |
 |---|---|

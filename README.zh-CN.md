@@ -5,7 +5,7 @@
 **Transition-Enhanced Multi-agent reinforcement learning with Entity Representations**
 
 论文 *Joint State-Transition Guidance for Cooperative Multi-Agent Reinforcement Learning from Action-Free Demonstrations* 的官方代码，
-作者 Baofeng Zhang、Keisuke Fujii。论文目前正在审稿中。
+作者 Baofeng Zhang、Keisuke Fujii。论文目前正在审稿中。代码正在逐步整理并上传（见[发布进度](#发布进度)）。
 
 [项目主页](https://zhbf.github.io/temer/?lang=zh)
 
@@ -66,7 +66,7 @@ actor 读取经过上下文编码的自身 token；critic 和判别器使用带�
 
 ## 发布进度
 
-代码分批发布。目前发布的代码可在 MPE2 任务上运行 MAPPO 和 TEMER。
+目前发布的代码可在 MPE2 任务上运行 MAPPO 和 TEMER。
 
 | 组件 | 状态 |
 |---|---|

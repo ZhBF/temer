@@ -6,6 +6,7 @@
 
 Official code for the paper *Joint State-Transition Guidance for Cooperative Multi-Agent Reinforcement Learning from Action-Free Demonstrations*
 by Baofeng Zhang and Keisuke Fujii. The paper is currently under review.
+The code is being cleaned up and released progressively (see [Release status](#release-status)).
 
 [Project page](https://zhbf.github.io/temer/)
 
@@ -69,7 +70,7 @@ with demonstrations from a reference policy:
 
 ## Release status
 
-The code is released progressively. The released code runs MAPPO and TEMER on the MPE2 tasks.
+The released code runs MAPPO and TEMER on the MPE2 tasks.
 
 | Component | Status |
 |---|---|
