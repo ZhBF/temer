@@ -39,7 +39,6 @@ SCHEMA: dict[str, Any] = {
         "gae_lambda": float,
         "checkpoint_interval_updates": int,
         "log_interval_updates": int,
-        "snapshot_fractions": list,
     },
 }
 TEMER_SCHEMA: dict[str, Any] = {
@@ -71,9 +70,6 @@ def validate_config(config: dict[str, Any]) -> None:
     _check_mapping(config, schema, "root")
     if config["environment"]["name"] != "mpe2":
         raise ValueError(f"environment.name must be 'mpe2', got {config['environment']['name']!r}")
-    fractions = config["training"]["snapshot_fractions"]
-    if any(not isinstance(fraction, float) or not 0.0 < fraction <= 1.0 for fraction in fractions):
-        raise ValueError(f"training.snapshot_fractions must be floats in (0, 1], got {fractions}")
 
 
 def _check_mapping(value: Any, schema: dict[str, Any], name: str) -> None:

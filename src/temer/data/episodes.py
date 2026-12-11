@@ -133,10 +133,8 @@ class EpisodeArchive:
 
     @classmethod
     def load(cls, path: str | Path) -> "EpisodeArchive":
-        """Load and validate an archive; it must not contain actions."""
+        """Load and validate an archive."""
         with np.load(path, allow_pickle=False) as archive:
-            if any(name.endswith("_actions") and not name.endswith("_available_actions") for name in archive.files):
-                raise ValueError(f"{path} contains actions; TEMER demonstrations are action-free")
             num_episodes = int(archive["num_episodes"])
             episodes = []
             for index in range(num_episodes):

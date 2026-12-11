@@ -136,7 +136,7 @@ class EntityEncoder(nn.Module):
         Mathematically equal to `self.transformer(tokens, src_key_padding_mask=padding_mask)[:, 0]`: all layers but the
         last are applied to every token (later layers attend to their outputs); in the last pre-norm layer only token 0
         is the attention query, while keys and values still come from all tokens. Agrees with the full computation up
-        to floating-point rounding (different kernels), not bitwise; the paper's runs used this path.
+        to floating-point rounding (different kernels), not bitwise.
 
         tokens: [batch, num_entities, hidden_dim]; padding_mask: [batch, num_entities], True = ignored token.
         Returns [batch, hidden_dim].

@@ -4,7 +4,6 @@ Centralized training, decentralized execution: the critic and the discriminator 
 during training; the actor acts from local observations.
 """
 from dataclasses import dataclass
-import time
 
 import numpy as np
 import torch
@@ -81,7 +80,6 @@ class TrainingSession:
 
     def train_update(self) -> dict[str, float]:
         """Collect one rollout of `rollout_horizon` steps per environment and perform one training update."""
-        phase_timer = _PhaseTimer(self.device)
         storage = RolloutStorage(
             self.config.rollout_horizon,
             self.env.num_envs,
@@ -146,18 +144,14 @@ class TrainingSession:
         with torch.no_grad():
             final_values, _ = self.critic.forward_step(*self._critic_inputs(final_tensors), self.critic_hidden, self._critic_reset(self.reset_mask))
         storage.finish(final_values)
-        phase_timer.end_phase("rollout")
         metrics: dict[str, float] = {}
         if self.discriminator is None:
             storage.normalize_environment_rewards()
         else:
             metrics.update(self._update_discriminator(storage))
             metrics.update(self._apply_guidance(storage))
-            phase_timer.end_phase("discriminator")
         storage.compute_returns(self.config.gamma, self.config.gae_lambda, self.mappo.denormalize_values)
         metrics.update(self.mappo.update(storage))
-        phase_timer.end_phase("ppo")
-        metrics.update(phase_timer.metrics())
         metrics["environment_reward"] = float(storage.environment_rewards.mean())
         metrics["total_reward"] = float(storage.rewards.mean())
         if episode_returns:
@@ -202,12 +196,7 @@ class TrainingSession:
         guidance_rewards = guidance_rewards * torch.as_tensor(storage.active_mask[:-1], device=self.device)
         horizon_scale = self.config.horizon_normalization(self.env.spec.episode_horizon)
         storage.apply_guidance_rewards(guidance_rewards.cpu().numpy(), self.config.guidance_alpha, horizon_scale)
-        return {
-            "guidance_reward": float(flat_rewards.mean()),
-            "guidance_reward_abs_mean": float(flat_rewards.abs().mean()),
-            "guidance_reward_std": float(flat_rewards.std(unbiased=False)),
-            "horizon_normalization": float(horizon_scale),
-        }
+        return {"guidance_reward": float(flat_rewards.mean())}
 
     def _critic_inputs(self, tensors: dict[str, torch.Tensor]) -> tuple[torch.Tensor, ...]:
         return tuple(tensors[f"global_{name}"] for name in ("vector", "entities", "entity_types", "entity_mask"))
@@ -223,30 +212,6 @@ class TrainingSession:
         critic_hidden[:, done_indices] = 0.0
         hidden = actor_hidden.reshape(self.actor.recurrent_layers, self.env.num_envs, self.env.spec.num_agents, self.actor.hidden_dim)
         hidden[:, done_indices] = 0.0
-
-
-class _PhaseTimer:
-    """Wall-clock time of the phases of one update (logging only; on CUDA the device is synchronized at phase ends)."""
-
-    def __init__(self, device: torch.device):
-        self.device = device
-        self.is_cuda = device.type == "cuda"
-        self.phase_seconds: dict[str, float] = {}
-        if self.is_cuda:
-            torch.cuda.synchronize(device)
-        self.update_start = self.phase_start = time.perf_counter()
-
-    def end_phase(self, name: str) -> None:
-        if self.is_cuda:
-            torch.cuda.synchronize(self.device)
-        now = time.perf_counter()
-        self.phase_seconds[name] = now - self.phase_start
-        self.phase_start = now
-
-    def metrics(self) -> dict[str, float]:
-        timings = {f"time_{name}_seconds": seconds for name, seconds in self.phase_seconds.items()}
-        timings["time_update_seconds"] = self.phase_start - self.update_start
-        return timings
 
 
 def materialize_dataset(dataset: TransitionDataset, device: torch.device) -> dict[str, torch.Tensor]:

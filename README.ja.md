@@ -67,17 +67,20 @@ $$r_t^i = \bar r_t^{\mathrm{env}} + \alpha\,\eta_H\, m_t^i\, r_t^{\mathrm{imit}}
 
 ## 公開状況
 
-コードは段階的に公開します。各コンポーネントは、整理とドキュメント化を終え、論文の実行結果を完全に再現できることを確認したものから追加します。現在公開しているコードで実行できるのは MAPPO と TEMER のみです。
+コードは段階的に公開します。現在公開しているコードで MAPPO と TEMER を実行できます。
 
 | コンポーネント | 状況 |
 |---|---|
 | エンティティ／ベクトルエンコーダ、再帰型アクターとクリティック、MAPPO トレーナー | 公開済み |
 | 遷移識別器と、有界でホライズン正規化されたガイダンス報酬 | 公開済み |
 | MPE2 アダプタと設定（simple_spread、simple_line、simple_formation、simple_spread-sparse） | 公開済み |
-| SMAC と GFootball のアダプタと設定 | 予定 |
+| SMAC アダプタと設定（3m、8m、3s_vs_3z、5m_vs_6m、25m、3m-sparse、8m-sparse） | 予定 |
+| GFootball アダプタと設定（3vs1、passshoot、runpassshoot） | 予定 |
+| ベースライン（GAIfO-MAPPO、DM²、Swarm-LfO） | 予定 |
+| アブレーション変種 | 予定 |
+| デモンストレーションの収集 | 予定 |
 | GFootball、MPE2、SMAC のデモンストレーションデータ | 予定 |
-
-論文の結果を生成したコードとの等価性の検証は [docs/equivalence.md](docs/equivalence.md) を参照してください。
+| 論文の MAPPO と TEMER の実行のチェックポイント | 予定 |
 
 ## インストール
 
@@ -108,11 +111,11 @@ python -m temer.cli eval --config configs/mpe2/simple_spread/temer.yaml \
     --checkpoint runs/mpe2/simple_spread/temer/seed0/checkpoint.pt \
     --output-dir runs/mpe2/simple_spread/temer/seed0/eval --num-episodes 1000 --num-envs 8 --seed 0
 
-# テスト（test_reference_values は最初の学習更新を論文のコードの結果と比較します。数分かかります）
+# テスト
 python -m unittest discover tests
 ```
 
-各実行は `metrics.jsonl`（更新ごとに 1 レコード。`environment_reward` はエージェント・環境ステップあたりの平均環境報酬で、論文の学習曲線の量）、`checkpoint_latest.pt`、予算の 10% ごとのスナップショット、最終の `checkpoint.pt` を出力します。
+各実行は `metrics.jsonl`（更新ごとに 1 レコード。`environment_reward` はエージェント・環境ステップあたりの平均環境報酬で、論文の学習曲線の量）、`checkpoint_latest.pt` と最終の `checkpoint.pt` を出力します。
 
 ## 引用
 

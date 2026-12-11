@@ -66,17 +66,20 @@ actor 读取经过上下文编码的自身 token；critic 和判别器使用带�
 
 ## 发布进度
 
-代码分批发布：每个组件在完成整理、文档编写，并验证能与论文运行结果完全一致之后再加入。目前发布的代码只能运行 MAPPO 和 TEMER。
+代码分批发布。目前发布的代码可运行 MAPPO 和 TEMER。
 
 | 组件 | 状态 |
 |---|---|
 | 实体编码器与向量编码器、循环 actor 与 critic、MAPPO 训练器 | 已发布 |
 | 状态转移判别器与有界、按时域归一化的引导奖励 | 已发布 |
 | MPE2 环境接口与配置（simple_spread、simple_line、simple_formation、simple_spread-sparse） | 已发布 |
-| SMAC 与 GFootball 环境接口与配置 | 计划中 |
+| SMAC 环境接口与配置（3m、8m、3s_vs_3z、5m_vs_6m、25m、3m-sparse、8m-sparse） | 计划中 |
+| GFootball 环境接口与配置（3vs1、passshoot、runpassshoot） | 计划中 |
+| 基线方法（GAIfO-MAPPO、DM²、Swarm-LfO） | 计划中 |
+| 消融变体 | 计划中 |
+| 演示数据收集 | 计划中 |
 | GFootball、MPE2、SMAC 的演示数据 | 计划中 |
-
-与产生论文结果的代码之间的等价性验证见 [docs/equivalence.md](docs/equivalence.md)。
+| 论文中 MAPPO 与 TEMER 运行的 checkpoint | 计划中 |
 
 ## 安装
 
@@ -107,11 +110,11 @@ python -m temer.cli eval --config configs/mpe2/simple_spread/temer.yaml \
     --checkpoint runs/mpe2/simple_spread/temer/seed0/checkpoint.pt \
     --output-dir runs/mpe2/simple_spread/temer/seed0/eval --num-episodes 1000 --num-envs 8 --seed 0
 
-# 测试（test_reference_values 将前几次训练更新与论文代码的结果比对，需要几分钟）
+# 测试
 python -m unittest discover tests
 ```
 
-每次运行会写出 `metrics.jsonl`（每次更新一条记录；`environment_reward` 是每个智能体每个环境步的平均环境奖励，即论文训练曲线所用的量）、`checkpoint_latest.pt`、每 10% 预算一个快照，以及最终的 `checkpoint.pt`。
+每次运行会写出 `metrics.jsonl`（每次更新一条记录；`environment_reward` 是每个智能体每个环境步的平均环境奖励，即论文训练曲线所用的量）、`checkpoint_latest.pt` 和最终的 `checkpoint.pt`。
 
 ## 引用
 

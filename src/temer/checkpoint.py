@@ -73,28 +73,11 @@ def load_training_checkpoint(path: str | Path, session: TrainingSession, config:
 
 
 def load_actor_weights(path: str | Path, device: torch.device) -> tuple[dict[str, torch.Tensor], int]:
-    """Actor state dict and update of a checkpoint of this repository or of the code that produced the paper.
-
-    Paper checkpoints store the shared actor as policy group "shared" of a grouped-actor module, so their parameter
-    names carry the prefix `actors.shared.` (e.g. `actors.shared.encoder.input_norm.weight`); the shared actor of this
-    repository has the same submodules without that prefix (`encoder.input_norm.weight`). Paper checkpoints with any
-    other group layout are rejected.
-    """
+    """Actor state dict and completed update of a checkpoint."""
     payload = torch.load(path, map_location=device, weights_only=False)
-    if payload.get("format") == CHECKPOINT_FORMAT:
-        return payload["actor"], int(payload["update"])
-    if "actors" not in payload:
-        raise ValueError(f"{path} contains no actor weights")
-    return paper_actor_state_dict(payload["actors"]), int(payload["update"])
-
-
-def paper_actor_state_dict(grouped_state: dict[str, torch.Tensor]) -> dict[str, torch.Tensor]:
-    """Rename `actors.shared.<name>` -> `<name>`; every key must belong to the single shared group."""
-    prefix = "actors.shared."
-    foreign = [key for key in grouped_state if not key.startswith(prefix)]
-    if foreign:
-        raise ValueError(f"paper checkpoint has actor parameters outside the shared group: {foreign[:5]}")
-    return {key[len(prefix):]: value for key, value in grouped_state.items()}
+    if payload.get("format") != CHECKPOINT_FORMAT:
+        raise ValueError(f"{path} is not a checkpoint of this repository (format {payload.get('format')!r})")
+    return payload["actor"], int(payload["update"])
 
 
 def _capture_rng_state(device: torch.device) -> dict[str, Any]:

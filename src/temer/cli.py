@@ -30,11 +30,11 @@ def main() -> None:
     train_parser.add_argument("--resume", help="checkpoint_latest.pt of an interrupted run with the same configuration")
     eval_parser = subparsers.add_parser("eval", help="evaluate the greedy policy of a checkpoint")
     eval_parser.add_argument("--config", required=True)
-    eval_parser.add_argument("--checkpoint", required=True, help="checkpoint of this repository or of the paper's runs")
+    eval_parser.add_argument("--checkpoint", required=True)
     eval_parser.add_argument("--output-dir", required=True)
     eval_parser.add_argument("--num-episodes", type=int, required=True)
     eval_parser.add_argument("--num-envs", type=int, required=True)
-    eval_parser.add_argument("--seed", type=int, required=True, help="environment seed (instance i uses seed + i); the paper used the run's training seed")
+    eval_parser.add_argument("--seed", type=int, required=True, help="environment seed (instance i uses seed + i)")
     args = parser.parse_args()
     config = load_config(args.config)
     seed_everything(int(config["seed"]))
@@ -65,8 +65,7 @@ def resolve_device(name: str) -> torch.device:
 def train(config: dict, device: torch.device, resume_checkpoint: str | None) -> None:
     """Train for training.num_updates updates; metrics.jsonl gets one record per update.
 
-    checkpoint_latest.pt is written every checkpoint_interval_updates, snapshots/checkpoint_update_<u>.pt at the
-    snapshot fractions of the budget, checkpoint.pt at the end.
+    checkpoint_latest.pt is written every checkpoint_interval_updates, checkpoint.pt at the end.
     """
     session = build_training_session(config, device)
     training = config["training"]
@@ -78,7 +77,6 @@ def train(config: dict, device: torch.device, resume_checkpoint: str | None) -> 
     log_interval = int(training["log_interval_updates"])
     if min(num_updates, checkpoint_interval, log_interval) <= 0:
         raise ValueError("training.num_updates, checkpoint_interval_updates and log_interval_updates must be positive")
-    snapshot_updates = {max(1, round(float(fraction) * num_updates)) for fraction in training["snapshot_fractions"]}
     completed_update = 0
     if resume_checkpoint is not None:
         completed_update = load_training_checkpoint(resume_checkpoint, session, config, device)
@@ -94,8 +92,6 @@ def train(config: dict, device: torch.device, resume_checkpoint: str | None) -> 
                 print(json.dumps(record, sort_keys=True))
             if update % checkpoint_interval == 0:
                 save_checkpoint(output_dir / "checkpoint_latest.pt", session, config, update)
-            if update in snapshot_updates:
-                save_checkpoint(output_dir / "snapshots" / f"checkpoint_update_{update:06d}.pt", session, config, update)
         save_checkpoint(output_dir / "checkpoint.pt", session, config, num_updates)
     finally:
         session.env.close()

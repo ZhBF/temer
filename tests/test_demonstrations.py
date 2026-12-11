@@ -1,8 +1,6 @@
 import unittest
 from pathlib import Path
 
-import numpy as np
-
 from temer.data.episodes import EpisodeArchive, TransitionDataset
 
 DATA_ROOT = Path(__file__).resolve().parents[1] / "data" / "mpe2"
@@ -10,10 +8,8 @@ DATA_ROOT = Path(__file__).resolve().parents[1] / "data" / "mpe2"
 
 @unittest.skipUnless(DATA_ROOT.is_dir() and any(DATA_ROOT.glob("*.npz")), "demonstration files not downloaded (see data/README.md)")
 class DemonstrationTest(unittest.TestCase):
-    def test_files_are_action_free_and_complete(self):
+    def test_files_load_and_form_transitions(self):
         for path in sorted(DATA_ROOT.glob("*.npz")):
-            with np.load(path, allow_pickle=False) as archive:
-                self.assertFalse([name for name in archive.files if name.endswith("_actions") and not name.endswith("_available_actions")])
             archive = EpisodeArchive.load(path)
             self.assertEqual(len(archive.episodes), 500)
             dataset = TransitionDataset(archive)

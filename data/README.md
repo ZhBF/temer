@@ -23,10 +23,5 @@ the episode-end flags.
 
 - The demonstrations were collected once with the reference policy (stochastic action sampling, 8 parallel
   environments) and are the files used for the paper's runs.
-- The released files differ from the files used for training only in two respects: the demonstrator's actions
-  (`episode_*_actions`) are removed, and the metadata entry giving the checkpoint's path on the authors' machine is
-  replaced by `source_policy`. All other arrays are identical. Training with the released files reproduces the
-  training with the original files exactly (`docs/equivalence.md`).
 - simple_spread-sparse uses the simple_spread demonstrations: the two tasks have the same dynamics and observations
   and differ only in when the reward is given.
-- The code that collected the demonstrations is not part of this release.

@@ -68,18 +68,20 @@ with demonstrations from a reference policy:
 
 ## Release status
 
-The code is released progressively: components are added once they have been cleaned up, documented and verified
-to reproduce the paper's runs exactly. The released code runs only MAPPO and TEMER.
+The code is released progressively. The released code runs MAPPO and TEMER.
 
 | Component | Status |
 |---|---|
 | Entity and vector encoders, recurrent actor and critic, MAPPO trainer | released |
 | Transition discriminator and bounded, horizon-normalized guidance reward | released |
 | MPE2 adapter and configurations (simple_spread, simple_line, simple_formation, simple_spread-sparse) | released |
-| SMAC and GFootball adapters and configurations | planned |
+| SMAC adapter and configurations (3m, 8m, 3s_vs_3z, 5m_vs_6m, 25m, 3m-sparse, 8m-sparse) | planned |
+| GFootball adapter and configurations (3vs1, passshoot, runpassshoot) | planned |
+| Baselines (GAIfO-MAPPO, DM², Swarm-LfO) | planned |
+| Ablation variants | planned |
+| Demonstration collection | planned |
 | Demonstration datasets for GFootball, MPE2 and SMAC | planned |
-
-Equivalence with the code that produced the paper's results is documented in [docs/equivalence.md](docs/equivalence.md).
+| Checkpoints of the paper's MAPPO and TEMER runs | planned |
 
 ## Installation
 
@@ -112,13 +114,12 @@ python -m temer.cli eval --config configs/mpe2/simple_spread/temer.yaml \
     --checkpoint runs/mpe2/simple_spread/temer/seed0/checkpoint.pt \
     --output-dir runs/mpe2/simple_spread/temer/seed0/eval --num-episodes 1000 --num-envs 8 --seed 0
 
-# Tests (test_reference_values compares the first training updates with the paper code and takes a few minutes)
+# Tests
 python -m unittest discover tests
 ```
 
 A run writes `metrics.jsonl` (one record per update; `environment_reward` is the mean environment reward per agent
-and environment step, the quantity of the paper's training curves), `checkpoint_latest.pt`, snapshots at every 10% of
-the budget and `checkpoint.pt`.
+and environment step, the quantity of the paper's training curves), `checkpoint_latest.pt` and `checkpoint.pt`.
 
 ## Citation
 
