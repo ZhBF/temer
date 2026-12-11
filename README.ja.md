@@ -5,7 +5,7 @@
 **Transition-Enhanced Multi-agent reinforcement learning with Entity Representations**
 
 論文 *Joint State-Transition Guidance for Cooperative Multi-Agent Reinforcement Learning from Action-Free Demonstrations* の公式コードです。
-著者は Baofeng Zhang、Keisuke Fujii（名古屋大学、理化学研究所 AIP）。論文は現在査読中です。
+著者は Baofeng Zhang、Keisuke Fujii。論文は現在査読中です。
 
 [プロジェクトページ](https://zhbf.github.io/temer/?lang=ja)
 
@@ -17,7 +17,7 @@
 TEMER は、**行動ラベルのないデモンストレーション**（action-free demonstrations）から学習する協調型マルチエージェント強化学習のための、
 集中学習・分散実行（CTDE）フレームワークです。
 
-- **結合状態遷移ガイダンス。** 単一の集中型識別器が、学習者とデモンストレーションの連続する大域状態の遷移 $(s_t, s_{t+1})$ を比較します。
+- **結合状態遷移ガイダンス。** 単一の集中型識別器が、学習者とデモンストレーションの連続する大域状態の遷移 $`(s_t, s_{t+1})`$ を比較します。
   各エージェントの観測を個別に照合するのではなく、マルチエージェントの結合構造を保ったままガイダンスを与えます。
 - **有界でホライズン正規化された補助報酬。** 識別器の出力を、有界でゼロを中心とする報酬に変換して環境報酬に加えます。
   エピソードあたりの割引累積寄与はエピソードのホライズンで正規化されます。
@@ -29,16 +29,16 @@ TEMER は、**行動ラベルのないデモンストレーション**（action-
 ## 手法
 
 集中学習では、分散化された再帰型アクターが環境と相互作用し、集中型の再帰型クリティックが MAPPO の更新を支え、
-遷移識別器 $D_\psi$ がデモンストレーションの遷移と方策の遷移を識別します。識別器の出力は有界な報酬
+遷移識別器 $`D_\psi`$ がデモンストレーションの遷移と方策の遷移を識別します。識別器の出力は有界な報酬
 
 $$r_t^{\mathrm{imit}} = 2\,\mathrm{sigmoid}\big(d_\psi(\xi_t)\big) - 1 \in (-1, 1)$$
 
-に変換され、識別器が最も不確かなときにゼロとなります。各エージェント $i$ が受け取る統合報酬は
+に変換され、識別器が最も不確かなときにゼロとなります。各エージェント $`i`$ が受け取る統合報酬は
 
 $$r_t^i = \bar r_t^{\mathrm{env}} + \alpha\,\eta_H\, m_t^i\, r_t^{\mathrm{imit}}, \qquad \eta_H = \frac{1-\gamma}{1-\gamma^H}$$
 
-です。ここで $\bar r_t^{\mathrm{env}}$ は正規化された環境報酬、$\alpha$ はガイダンス係数、$m_t^i \in \{0,1\}$ はエージェント $i$ のエピソードが継続中かどうか、$H$ はエピソードのホライズンを表します。
-この正規化により、エピソードあたりのガイダンスの割引累積値は $H$ によらず $\alpha$ で抑えられます。
+です。ここで $`\bar r_t^{\mathrm{env}}`$ は正規化された環境報酬、$`\alpha`$ はガイダンス係数、$`m_t^i \in \{0,1\}`$ はエージェント $`i`$ のエピソードが継続中かどうか、$`H`$ はエピソードのホライズンを表します。
+この正規化により、エピソードあたりのガイダンスの割引累積値は $`H`$ によらず $`\alpha`$ で抑えられます。
 分散実行時には、各エージェントは自身の再帰型アクターと局所エンティティエンコーダのみを保持します。
 
 アクター、クリティック、識別器は同じエンティティエンコーダの設計を用い、パラメータはそれぞれ独立です。
@@ -74,8 +74,8 @@ $$r_t^i = \bar r_t^{\mathrm{env}} + \alpha\,\eta_H\, m_t^i\, r_t^{\mathrm{imit}}
 | エンティティ／ベクトルエンコーダ、再帰型アクターとクリティック、MAPPO トレーナー | 公開済み |
 | 遷移識別器と、有界でホライズン正規化されたガイダンス報酬 | 公開済み |
 | MPE2 アダプタと設定（simple_spread、simple_line、simple_formation、simple_spread-sparse） | 公開済み |
-| MPE2 デモンストレーションデータ（行動ラベルなし） | 整理済み。SMAC と GFootball のデータと一緒に公開予定 |
-| SMAC と GFootball のアダプタ、設定、デモンストレーションデータ | 予定 |
+| SMAC と GFootball のアダプタと設定 | 予定 |
+| GFootball、MPE2、SMAC のデモンストレーションデータ | 予定 |
 
 論文の結果を生成したコードとの等価性の検証は [docs/equivalence.md](docs/equivalence.md) を参照してください。
 

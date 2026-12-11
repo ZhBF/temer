@@ -5,7 +5,7 @@
 **Transition-Enhanced Multi-agent reinforcement learning with Entity Representations**
 
 论文 *Joint State-Transition Guidance for Cooperative Multi-Agent Reinforcement Learning from Action-Free Demonstrations* 的官方代码，
-作者 Baofeng Zhang、Keisuke Fujii（名古屋大学；理化学研究所 AIP）。论文目前正在审稿中。
+作者 Baofeng Zhang、Keisuke Fujii。论文目前正在审稿中。
 
 [项目主页](https://zhbf.github.io/temer/?lang=zh)
 
@@ -16,7 +16,7 @@
 
 TEMER 是一个面向**无动作示范**（action-free demonstrations）的合作式多智能体强化学习框架，采用集中式训练、分散式执行（CTDE）。
 
-- **联合状态转移引导。** 一个集中式判别器比较学习者与示范数据中相邻全局状态的转移 $(s_t, s_{t+1})$，
+- **联合状态转移引导。** 一个集中式判别器比较学习者与示范数据中相邻全局状态的转移 $`(s_t, s_{t+1})`$，
   因此引导信号保留了多智能体的联合结构，而不是对每个智能体的观测分别做匹配。
 - **有界、按时域归一化的辅助奖励。** 判别器输出被转换为有界、以零为中心的奖励并加到环境奖励上，
   其在每个回合内的折扣累计贡献按回合时域（horizon）归一化。
@@ -28,16 +28,16 @@ TEMER 是一个面向**无动作示范**（action-free demonstrations）的合�
 ## 方法
 
 集中式训练时，分散的循环（recurrent）actor 与环境交互，集中式循环 critic 支持 MAPPO 更新，
-转移判别器 $D_\psi$ 区分示范转移与策略转移。判别器输出被映射为有界奖励
+转移判别器 $`D_\psi`$ 区分示范转移与策略转移。判别器输出被映射为有界奖励
 
 $$r_t^{\mathrm{imit}} = 2\,\mathrm{sigmoid}\big(d_\psi(\xi_t)\big) - 1 \in (-1, 1),$$
 
-当判别器完全无法区分时该奖励为零。每个智能体 $i$ 得到的综合奖励为
+当判别器完全无法区分时该奖励为零。每个智能体 $`i`$ 得到的综合奖励为
 
 $$r_t^i = \bar r_t^{\mathrm{env}} + \alpha\,\eta_H\, m_t^i\, r_t^{\mathrm{imit}}, \qquad \eta_H = \frac{1-\gamma}{1-\gamma^H},$$
 
-其中 $\bar r_t^{\mathrm{env}}$ 为归一化后的环境奖励，$\alpha$ 为引导系数，$m_t^i \in \{0,1\}$ 表示智能体 $i$ 所在回合是否仍在进行，$H$ 为回合时域。
-该归一化使每个回合内引导信号的折扣累计值以 $\alpha$ 为界，且与 $H$ 无关。
+其中 $`\bar r_t^{\mathrm{env}}`$ 为归一化后的环境奖励，$`\alpha`$ 为引导系数，$`m_t^i \in \{0,1\}`$ 表示智能体 $`i`$ 所在回合是否仍在进行，$`H`$ 为回合时域。
+该归一化使每个回合内引导信号的折扣累计值以 $`\alpha`$ 为界，且与 $`H`$ 无关。
 分散式执行时，每个智能体只保留自己的循环 actor 和局部实体编码器。
 
 actor、critic 和判别器采用相同的实体编码器结构，但参数各自独立。
@@ -73,8 +73,8 @@ actor 读取经过上下文编码的自身 token；critic 和判别器使用带�
 | 实体编码器与向量编码器、循环 actor 与 critic、MAPPO 训练器 | 已发布 |
 | 状态转移判别器与有界、按时域归一化的引导奖励 | 已发布 |
 | MPE2 环境接口与配置（simple_spread、simple_line、simple_formation、simple_spread-sparse） | 已发布 |
-| MPE2 演示数据（不含动作） | 已整理，将与 SMAC、GFootball 的数据一起发布 |
-| SMAC 与 GFootball 环境接口、配置与演示数据 | 计划中 |
+| SMAC 与 GFootball 环境接口与配置 | 计划中 |
+| GFootball、MPE2、SMAC 的演示数据 | 计划中 |
 
 与产生论文结果的代码之间的等价性验证见 [docs/equivalence.md](docs/equivalence.md)。
 

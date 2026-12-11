@@ -5,7 +5,7 @@
 **Transition-Enhanced Multi-agent reinforcement learning with Entity Representations**
 
 Official code for the paper *Joint State-Transition Guidance for Cooperative Multi-Agent Reinforcement Learning from Action-Free Demonstrations*
-by Baofeng Zhang and Keisuke Fujii (Nagoya University; RIKEN AIP). The paper is currently under review.
+by Baofeng Zhang and Keisuke Fujii. The paper is currently under review.
 
 [Project page](https://zhbf.github.io/temer/)
 
@@ -16,7 +16,7 @@ as with sparse or delayed rewards. Demonstrations can guide exploration, but the
 
 TEMER is a centralized training with decentralized execution (CTDE) framework for cooperative multi-agent reinforcement learning from **action-free demonstrations**.
 
-- **Joint state-transition guidance.** A single centralized discriminator compares consecutive global-state transitions $(s_t, s_{t+1})$ of the learner with those of the demonstrations,
+- **Joint state-transition guidance.** A single centralized discriminator compares consecutive global-state transitions $`(s_t, s_{t+1})`$ of the learner with those of the demonstrations,
   so the guidance retains the joint multi-agent structure rather than matching each agent's observations separately.
 - **Bounded, horizon-normalized auxiliary reward.** The discriminator output is turned into a bounded, zero-centered reward that is added to the environment reward,
   with its discounted contribution per episode normalized by the episode horizon.
@@ -28,16 +28,16 @@ TEMER is a centralized training with decentralized execution (CTDE) framework fo
 ## Method
 
 During centralized training, decentralized recurrent actors interact with the environment, a centralized recurrent critic supports MAPPO updates,
-and a transition discriminator $D_\psi$ distinguishes demonstration transitions from policy transitions. Its output is mapped to a bounded reward
+and a transition discriminator $`D_\psi`$ distinguishes demonstration transitions from policy transitions. Its output is mapped to a bounded reward
 
 $$r_t^{\mathrm{imit}} = 2\,\mathrm{sigmoid}\big(d_\psi(\xi_t)\big) - 1 \in (-1, 1),$$
 
-which is zero when the discriminator is maximally uncertain. Each agent $i$ receives the integrated reward
+which is zero when the discriminator is maximally uncertain. Each agent $`i`$ receives the integrated reward
 
 $$r_t^i = \bar r_t^{\mathrm{env}} + \alpha\,\eta_H\, m_t^i\, r_t^{\mathrm{imit}}, \qquad \eta_H = \frac{1-\gamma}{1-\gamma^H},$$
 
-where $\bar r_t^{\mathrm{env}}$ is the normalized environment reward, $\alpha$ the guidance coefficient, $m_t^i \in \{0,1\}$ indicates whether the episode of agent $i$ is still running, and $H$ the episode horizon.
-The normalization keeps the discounted guidance per episode bounded by $\alpha$ independently of $H$.
+where $`\bar r_t^{\mathrm{env}}`$ is the normalized environment reward, $`\alpha`$ the guidance coefficient, $`m_t^i \in \{0,1\}`$ indicates whether the episode of agent $`i`$ is still running, and $`H`$ the episode horizon.
+The normalization keeps the discounted guidance per episode bounded by $`\alpha`$ independently of $`H`$.
 During decentralized execution, each agent keeps only its recurrent actor and local entity encoder.
 
 The actor, critic and discriminator share the same entity-encoder design with separate parameters.
@@ -76,8 +76,8 @@ to reproduce the paper's runs exactly. The released code runs only MAPPO and TEM
 | Entity and vector encoders, recurrent actor and critic, MAPPO trainer | released |
 | Transition discriminator and bounded, horizon-normalized guidance reward | released |
 | MPE2 adapter and configurations (simple_spread, simple_line, simple_formation, simple_spread-sparse) | released |
-| MPE2 demonstration datasets (action-free) | prepared; published together with the SMAC and GFootball datasets |
-| SMAC and GFootball adapters, configurations and demonstration datasets | planned |
+| SMAC and GFootball adapters and configurations | planned |
+| Demonstration datasets for GFootball, MPE2 and SMAC | planned |
 
 Equivalence with the code that produced the paper's results is documented in [docs/equivalence.md](docs/equivalence.md).
 
