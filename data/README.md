@@ -1,8 +1,8 @@
 # Demonstration data
 
 TEMER learns from action-free demonstrations: episodes of observations and global states without the demonstrator's
-actions. The files are not stored in git. They are published on the
-[release page](https://github.com/ZhBF/temer/releases) as one zip archive per benchmark (`gfootball.zip`, `mpe2.zip`,
+actions. The files are not stored in git. They are published in the release
+[demonstrations-v1](https://github.com/ZhBF/temer/releases/tag/demonstrations-v1) as one zip archive per benchmark (`gfootball.zip`, `mpe2.zip`,
 `smac.zip`); unzip them in this directory to obtain `data/<benchmark>/<file>.npz` (the configurations refer to these paths).
 
 The file format is described in `src/temer/data/episodes.py`. Every file holds, per episode, the local observations
@@ -11,8 +11,8 @@ and global states (vector and entity form), the available actions, the active-ag
 
 ## Files
 
-All demonstrations were sampled stochastically from the source policy. "Episodes" gives accepted of attempted episodes
-when only successful episodes were kept. Mean return and success rate are those of the episodes in the file.
+All demonstrations were sampled stochastically from the source policy. "Episodes" gives the accepted of the attempted
+episodes; for the subsets it gives their size. Mean return and success rate are those of the episodes in the file.
 Sparse-reward tasks (simple_spread-sparse, 3m-sparse, 8m-sparse) use the demonstrations of the corresponding task.
 
 | File | Used for | Source | Filtering | Episodes | Mean return | Success rate | MB |
@@ -50,7 +50,8 @@ Sparse-reward tasks (simple_spread-sparse, 3m-sparse, 8m-sparse) use the demonst
 | `smac/25m_n100.npz` | number of demonstrations, N100 | subset of `25m.npz` (seed 0) | successful episodes | 100 | 20.000 | 1.000 | 43.4 |
 
 Demonstration quality: q = (R - R_Q0) / (R_Q3 - R_Q0), with R the mean return of the file. The subsets for the
-number of demonstrations list their episode indices in the file metadata (`subset_indices`).
+number of demonstrations list their episode indices in the file metadata (`subset_indices`); their other collection
+metadata (accepted and attempted episodes) is that of the full file.
 
 ## sha256
 

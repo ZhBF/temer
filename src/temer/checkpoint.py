@@ -1,4 +1,4 @@
-"""Training checkpoints (exact resume at update boundaries) and actor loading for evaluation.
+"""Training checkpoints (resume at update boundaries) and actor loading for evaluation.
 
 A checkpoint holds the configuration, all network and optimizer states, the value normalizer and the Python, NumPy
 and torch RNG states. Environment simulator states and recurrent hidden states are not saved: a resumed run restarts
@@ -15,7 +15,8 @@ import torch
 from temer.training.session import TrainingSession
 
 CHECKPOINT_FORMAT = "temer-public-1"
-# Configuration sections that must not change across a resume (output_dir and training.num_updates may change).
+# Configuration entries that must not change across a resume (output_dir, training.num_updates and the checkpoint and
+# log intervals may change).
 RESUME_FIXED_KEYS = ("algorithm", "seed", "device", "environment", "actor", "critic", "mappo", "discriminator")
 RESUME_FIXED_TRAINING_KEYS = ("rollout_horizon", "gamma", "gae_lambda", "guidance_alpha", "discriminator_updates", "discriminator_batch_size")
 

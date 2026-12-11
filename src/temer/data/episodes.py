@@ -18,7 +18,7 @@ key prefix `episode_{i:06d}_`, T + 1 observations and T transitions:
 | terminated, truncated | [T]                                     | episode end type of each transition             |
 
 plus `num_episodes` and string metadata (`metadata_keys`, `metadata_values`). TEMER's discriminator reads only the
-global states and the episode-end flags.
+global entity tokens (with their types and masks) and the termination flags.
 """
 from dataclasses import dataclass
 from pathlib import Path

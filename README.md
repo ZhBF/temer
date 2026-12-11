@@ -28,7 +28,8 @@ TEMER is a centralized training with decentralized execution (CTDE) framework fo
 ## Method
 
 During centralized training, decentralized recurrent actors interact with the environment, a centralized recurrent critic supports MAPPO updates,
-and a transition discriminator $`D_\psi`$ distinguishes demonstration transitions from policy transitions. Its output is mapped to a bounded reward
+and a transition discriminator $`D_\psi`$ distinguishes demonstration transitions from policy transitions. Its logit $`d_\psi(\xi_t)`$ for the
+transition $`\xi_t`$ between consecutive global states $`s_t`$ and $`s_{t+1}`$ is mapped to a bounded reward
 
 $$r_t^{\mathrm{imit}} = 2\,\mathrm{sigmoid}\big(d_\psi(\xi_t)\big) - 1 \in (-1, 1),$$
 
@@ -36,7 +37,7 @@ which is zero when the discriminator is maximally uncertain. Each agent $`i`$ re
 
 $$r_t^i = \bar r_t^{\mathrm{env}} + \alpha\,\eta_H\, m_t^i\, r_t^{\mathrm{imit}}, \qquad \eta_H = \frac{1-\gamma}{1-\gamma^H},$$
 
-where $`\bar r_t^{\mathrm{env}}`$ is the normalized environment reward, $`\alpha`$ the guidance coefficient, $`m_t^i \in \{0,1\}`$ indicates whether the episode of agent $`i`$ is still running, and $`H`$ the episode horizon.
+where $`\bar r_t^{\mathrm{env}}`$ is the normalized environment reward, $`\alpha`$ the guidance coefficient, $`m_t^i \in \{0,1\}`$ indicates whether the episode of agent $`i`$ is still running, $`\gamma`$ the discount factor, and $`H`$ the episode horizon.
 The normalization keeps the discounted guidance per episode bounded by $`\alpha`$ independently of $`H`$.
 During decentralized execution, each agent keeps only its recurrent actor and local entity encoder.
 
@@ -48,7 +49,7 @@ The actor reads out the contextualized self token; the critic and discriminator 
 
 ## Results
 
-We evaluate fixed-budget learning efficiency (normalized area under the learning curve, five seeds) on 14 cooperative tasks,
+We evaluate fixed-budget learning efficiency (normalized area under the learning curve, AUC, five seeds) on 14 cooperative tasks,
 with demonstrations from a reference policy:
 
 | Benchmark | Tasks |
@@ -64,28 +65,28 @@ with demonstrations from a reference policy:
 
 ![Main comparison](docs/assets/main_curves.png)
 
-*Training curves on all 14 tasks: mean environment reward per environment step over five seeds; shaded regions show one standard deviation.*
+*Training curves of MAPPO, the action-free baselines GAIfO, DM² and Swarm-LfO, and TEMER on all 14 tasks: mean environment reward per environment step over five seeds; shaded regions show one standard deviation. The curve of Swarm-LfO starts with its random-exploration phase.*
 
 ## Release status
 
-The code is released progressively. The released code runs MAPPO and TEMER.
+The code is released progressively. The released code runs MAPPO and TEMER on the MPE2 tasks.
 
 | Component | Status |
 |---|---|
 | Entity and vector encoders, recurrent actor and critic, MAPPO trainer | released |
 | Transition discriminator and bounded, horizon-normalized guidance reward | released |
 | MPE2 adapter and configurations (simple_spread, simple_line, simple_formation, simple_spread-sparse) | released |
+| [Demonstration datasets](https://github.com/ZhBF/temer/releases/tag/demonstrations-v1) for GFootball, MPE2 and SMAC | released |
 | SMAC adapter and configurations (3m, 8m, 3s_vs_3z, 5m_vs_6m, 25m, 3m-sparse, 8m-sparse) | planned |
 | GFootball adapter and configurations (3vs1, passshoot, runpassshoot) | planned |
-| Baselines (GAIfO-MAPPO, DM², Swarm-LfO) | planned |
+| Baselines (GAIfO, DM², Swarm-LfO) | planned |
 | Ablation variants | planned |
 | Demonstration collection | planned |
-| Demonstration datasets for GFootball, MPE2 and SMAC | planned |
 | Checkpoints of the paper's MAPPO and TEMER runs | planned |
 
 ## Installation
 
-Python 3.10. The pinned versions are those of the environment that produced the paper's results.
+Python 3.10 or later. The pinned versions are those of the environment that produced the paper's results.
 
 ```bash
 git clone https://github.com/ZhBF/temer.git
@@ -93,13 +94,17 @@ cd temer
 pip install -e .
 ```
 
-TEMER needs the MPE2 demonstration files in `data/mpe2/` (see [data/README.md](data/README.md)). They will be published on the
-[release page](https://github.com/ZhBF/temer/releases) together with the demonstrations of the other benchmarks; MAPPO runs without them.
+Download the demonstration datasets and unzip them in `data/` (see [data/README.md](data/README.md)):
+
+```bash
+gh release download demonstrations-v1 -R ZhBF/temer -D data
+cd data && unzip gfootball.zip && unzip mpe2.zip && unzip smac.zip
+```
 
 ## Usage
 
 Run from the repository root (paths in configurations are relative to it). Each configuration in `configs/mpe2/<task>/`
-is the paper's setting with seed 0; change `seed` and `output_dir` for other seeds and `device` (`cuda` or `cpu`) as needed.
+(simple_spread-sparse: `configs/mpe2/simple_spread_sparse/`) is the paper's setting with seed 0; change `seed` and `output_dir` for other seeds and `device` (`cuda` or `cpu`) as needed.
 
 ```bash
 # Train TEMER or MAPPO
@@ -118,8 +123,8 @@ python -m temer.cli eval --config configs/mpe2/simple_spread/temer.yaml \
 python -m unittest discover tests
 ```
 
-A run writes `metrics.jsonl` (one record per update; `environment_reward` is the mean environment reward per agent
-and environment step, the quantity of the paper's training curves), `checkpoint_latest.pt` and `checkpoint.pt`.
+A run writes `metrics.jsonl` (one record per update; `environment_reward` is the mean environment reward per
+environment step, the quantity of the paper's training curves), `checkpoint_latest.pt` and the final `checkpoint.pt`.
 
 ## Citation
 

@@ -20,11 +20,13 @@ from temer.specs import EnvironmentBatch, EnvironmentSpec, EnvironmentStep, Repr
 # Global vectors and entity sequences contain each agent and landmark exactly once in absolute
 # coordinates. They are reconstructed from the accurate self state and landmark-relative positions.
 #
-# | Entity type | Token fields, zero-padded to 4        | Used dimensions |
+# | Entity type | Local token fields, zero-padded to 4  | Used dimensions |
 # |-------------|---------------------------------------|-----------------|
 # | Self        | velocity, absolute position           | 4               |
 # | Landmark    | position relative to observing agent  | 2               |
 # | Other agent | position relative to observing agent  | 2               |
+#
+# Global tokens use the same types: agents (type Self) hold velocity and absolute position, landmarks their absolute position.
 
 
 # The simple_spread communication tail is omitted because all agents are silent and it is always zero.

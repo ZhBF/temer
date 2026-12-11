@@ -24,8 +24,9 @@ class SessionConfig:
     """Rollout, return and guidance settings.
 
     guidance_alpha: alpha in r_t^i = r_env / reward_scale + alpha * eta_H * m_t^i * r_t^imit (TEMER only).
-    discriminator_updates / discriminator_batch_size: discriminator gradient steps per training update and the number
-    of demonstration transitions per step (policy transitions are subsampled to the same number).
+    discriminator_updates / discriminator_batch_size: discriminator gradient steps per training update and the size of
+    the shuffled demonstration batch of each step; each step uses min(batch size, number of rollout transitions)
+    transitions of each class.
     """
 
     rollout_horizon: int

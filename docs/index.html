@@ -124,14 +124,14 @@
       </figcaption>
     </figure>
 
-    <p data-l="en">The discriminator output <i>d</i><sub>ψ</sub> is mapped to a bounded reward that is zero when the discriminator is maximally uncertain, and each agent <i>i</i> receives the integrated reward</p>
-    <p data-l="zh">判别器输出 <i>d</i><sub>ψ</sub> 被映射为有界奖励，判别器完全无法区分时该奖励为零。每个智能体 <i>i</i> 得到的综合奖励为</p>
-    <p data-l="ja">識別器の出力 <i>d</i><sub>ψ</sub> は、識別器が最も不確かなときにゼロとなる有界な報酬に変換され、各エージェント <i>i</i> は次の統合報酬を受け取ります。</p>
+    <p data-l="en">The discriminator logit <i>d</i><sub>ψ</sub>(<i>ξ</i><sub><i>t</i></sub>) for the transition <i>ξ</i><sub><i>t</i></sub> between consecutive global states <i>s</i><sub><i>t</i></sub> and <i>s</i><sub><i>t</i>+1</sub> is mapped to a bounded reward that is zero when the discriminator is maximally uncertain, and each agent <i>i</i> receives the integrated reward</p>
+    <p data-l="zh">判别器对相邻全局状态 <i>s</i><sub><i>t</i></sub>、<i>s</i><sub><i>t</i>+1</sub> 之间的转移 <i>ξ</i><sub><i>t</i></sub> 输出 logit <i>d</i><sub>ψ</sub>(<i>ξ</i><sub><i>t</i></sub>)，并被映射为有界奖励，判别器完全无法区分时该奖励为零。每个智能体 <i>i</i> 得到的综合奖励为</p>
+    <p data-l="ja">連続する大域状態 <i>s</i><sub><i>t</i></sub>、<i>s</i><sub><i>t</i>+1</sub> の間の遷移 <i>ξ</i><sub><i>t</i></sub> に対する識別器の logit <i>d</i><sub>ψ</sub>(<i>ξ</i><sub><i>t</i></sub>) は、識別器が最も不確かなときにゼロとなる有界な報酬に変換され、各エージェント <i>i</i> は次の統合報酬を受け取ります。</p>
     <div class="equation"><i>r</i><sub><i>t</i></sub><sup>imit</sup> = 2&thinsp;sigmoid(<i>d</i><sub>ψ</sub>(<i>ξ</i><sub><i>t</i></sub>)) − 1 ∈ (−1, 1)</div>
     <div class="equation"><i>r</i><sub><i>t</i></sub><sup><i>i</i></sup> = <i>r̄</i><sub><i>t</i></sub><sup>env</sup> + <i>α</i>&thinsp;<i>η</i><sub><i>H</i></sub>&thinsp;<i>m</i><sub><i>t</i></sub><sup><i>i</i></sup>&thinsp;<i>r</i><sub><i>t</i></sub><sup>imit</sup>, &emsp; <i>η</i><sub><i>H</i></sub> = <span class="frac"><span>1 − <i>γ</i></span><span>1 − <i>γ</i><sup><i>H</i></sup></span></span></div>
-    <p data-l="en">Here <i>r̄</i><sup>env</sup> is the normalized environment reward, <i>α</i> the guidance coefficient, <i>m</i><sub><i>t</i></sub><sup><i>i</i></sup> ∈ {0, 1} indicates whether the episode of agent <i>i</i> is still running, and <i>H</i> is the episode horizon. The normalization keeps the discounted guidance per episode bounded by <i>α</i> independently of <i>H</i>.</p>
-    <p data-l="zh">其中 <i>r̄</i><sup>env</sup> 为归一化后的环境奖励，<i>α</i> 为引导系数，<i>m</i><sub><i>t</i></sub><sup><i>i</i></sup> ∈ {0, 1} 表示智能体 <i>i</i> 所在回合是否仍在进行，<i>H</i> 为回合时域。该归一化使每个回合内引导信号的折扣累计值以 <i>α</i> 为界，且与 <i>H</i> 无关。</p>
-    <p data-l="ja">ここで <i>r̄</i><sup>env</sup> は正規化された環境報酬、<i>α</i> はガイダンス係数、<i>m</i><sub><i>t</i></sub><sup><i>i</i></sup> ∈ {0, 1} はエージェント <i>i</i> のエピソードが継続中かどうか、<i>H</i> はエピソードのホライズンを表します。この正規化により、エピソードあたりのガイダンスの割引累積値は <i>H</i> によらず <i>α</i> で抑えられます。</p>
+    <p data-l="en">Here <i>r̄</i><sub><i>t</i></sub><sup>env</sup> is the normalized environment reward, <i>α</i> the guidance coefficient, <i>m</i><sub><i>t</i></sub><sup><i>i</i></sup> ∈ {0, 1} indicates whether the episode of agent <i>i</i> is still running, <i>γ</i> is the discount factor, and <i>H</i> is the episode horizon. The normalization keeps the discounted guidance per episode bounded by <i>α</i> independently of <i>H</i>.</p>
+    <p data-l="zh">其中 <i>r̄</i><sub><i>t</i></sub><sup>env</sup> 为归一化后的环境奖励，<i>α</i> 为引导系数，<i>m</i><sub><i>t</i></sub><sup><i>i</i></sup> ∈ {0, 1} 表示智能体 <i>i</i> 所在回合是否仍在进行，<i>γ</i> 为折扣因子，<i>H</i> 为回合时域。该归一化使每个回合内引导信号的折扣累计值以 <i>α</i> 为界，且与 <i>H</i> 无关。</p>
+    <p data-l="ja">ここで <i>r̄</i><sub><i>t</i></sub><sup>env</sup> は正規化された環境報酬、<i>α</i> はガイダンス係数、<i>m</i><sub><i>t</i></sub><sup><i>i</i></sup> ∈ {0, 1} はエージェント <i>i</i> のエピソードが継続中かどうか、<i>γ</i> は割引率、<i>H</i> はエピソードのホライズンを表します。この正規化により、エピソードあたりのガイダンスの割引累積値は <i>H</i> によらず <i>α</i> で抑えられます。</p>
 
     <figure>
       <img src="assets/networks.png" alt="Entity-centric Transformer architecture" loading="lazy">
@@ -145,7 +145,7 @@
 
   <section id="results">
     <h2><span data-l="en">Results</span><span data-l="zh">实验结果</span><span data-l="ja">実験結果</span></h2>
-    <p data-l="en">We evaluate fixed-budget learning efficiency (normalized area under the learning curve, five seeds) on 14 cooperative tasks, with demonstrations from a reference policy.</p>
+    <p data-l="en">We evaluate fixed-budget learning efficiency (normalized area under the learning curve, AUC, five seeds) on 14 cooperative tasks, with demonstrations from a reference policy.</p>
     <p data-l="zh">我们在 14 个合作任务上评估固定预算下的学习效率（学习曲线的归一化面积 AUC，5 个随机种子），示范数据来自一个参考策略。</p>
     <p data-l="ja">参照方策から得たデモンストレーションを用い、14 の協調タスクで固定予算下の学習効率（学習曲線の正規化面積 AUC、5 シード）を評価しました。</p>
     <div class="table-wrap">
@@ -190,9 +190,9 @@
 
   <section id="code">
     <h2><span data-l="en">Code and data</span><span data-l="zh">代码与数据</span><span data-l="ja">コードとデータ</span></h2>
-    <p data-l="en">The code is released progressively at <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a>. The released code runs MAPPO and TEMER on the MPE2 tasks; SMAC, GFootball, the baselines, the ablation variants, the demonstration collection, the demonstration datasets and the checkpoints of the paper's runs will follow (<a href="https://github.com/ZhBF/temer#release-status">release status</a>).</p>
-    <p data-l="zh">代码在 <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a> 分批发布。目前发布的代码可在 MPE2 任务上运行 MAPPO 和 TEMER；SMAC、GFootball、基线方法、消融变体、演示数据收集、演示数据以及论文运行的 checkpoint 将陆续发布（<a href="https://github.com/ZhBF/temer/blob/main/README.zh-CN.md#发布进度">发布进度</a>）。</p>
-    <p data-l="ja">コードは <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a> で段階的に公開します。現在公開しているコードで MPE2 のタスクにおいて MAPPO と TEMER を実行できます。SMAC、GFootball、ベースライン、アブレーション変種、デモンストレーションの収集、デモンストレーションデータ、論文の実行のチェックポイントは順次公開します（<a href="https://github.com/ZhBF/temer/blob/main/README.ja.md#公開状況">公開状況</a>）。</p>
+    <p data-l="en">The code is released progressively at <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a>. The released code runs MAPPO and TEMER on the MPE2 tasks; SMAC, GFootball, the baselines, the ablation variants, the demonstration collection and the checkpoints of the paper's runs will follow (<a href="https://github.com/ZhBF/temer#release-status">release status</a>). The <a href="https://github.com/ZhBF/temer/releases/tag/demonstrations-v1">demonstration datasets</a> of all benchmarks are released.</p>
+    <p data-l="zh">代码在 <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a> 分批发布。目前发布的代码可在 MPE2 任务上运行 MAPPO 和 TEMER；SMAC、GFootball、基线方法、消融变体、示范数据收集以及论文运行的 checkpoint 将陆续发布（<a href="https://github.com/ZhBF/temer/blob/main/README.zh-CN.md#发布进度">发布进度</a>）。所有基准的<a href="https://github.com/ZhBF/temer/releases/tag/demonstrations-v1">示范数据</a>已发布。</p>
+    <p data-l="ja">コードは <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a> で段階的に公開します。現在公開しているコードで MPE2 のタスクにおいて MAPPO と TEMER を実行できます。SMAC、GFootball、ベースライン、アブレーション変種、デモンストレーションの収集、論文の実行のチェックポイントは順次公開します（<a href="https://github.com/ZhBF/temer/blob/main/README.ja.md#公開状況">公開状況</a>）。全ベンチマークの<a href="https://github.com/ZhBF/temer/releases/tag/demonstrations-v1">デモンストレーションデータ</a>は公開済みです。</p>
   </section>
 
   <section id="citation">
