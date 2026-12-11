@@ -45,7 +45,6 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .authors { font-size: 1.1rem; margin: 0; }
-    .affiliations { color: var(--muted); font-size: 0.95rem; margin: 4px 0 0; }
     .status { color: var(--muted); margin: 12px 0 0; }
     .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
     .links a { border: 1px solid var(--border); border-radius: 6px; padding: 6px 18px; }
@@ -79,12 +78,7 @@
   <header>
     <h1>Joint State-Transition Guidance for Cooperative Multi-Agent Reinforcement Learning from Action-Free Demonstrations</h1>
     <p class="acronym"><b>TEMER</b>: Transition-Enhanced Multi-agent reinforcement learning with Entity Representations</p>
-    <p class="authors">Baofeng Zhang<sup>1</sup>, Keisuke Fujii<sup>1,2</sup></p>
-    <p class="affiliations">
-      <span data-l="en"><sup>1</sup>Graduate School of Informatics, Nagoya University &nbsp; <sup>2</sup>Center for Advanced Intelligence Project, RIKEN</span>
-      <span data-l="zh"><sup>1</sup>名古屋大学 信息学研究科 &nbsp; <sup>2</sup>理化学研究所 革新智能统合研究中心（AIP）</span>
-      <span data-l="ja"><sup>1</sup>名古屋大学 大学院情報学研究科 &nbsp; <sup>2</sup>理化学研究所 革新知能統合研究センター（AIP）</span>
-    </p>
+    <p class="authors">Baofeng Zhang, Keisuke Fujii</p>
     <p class="status">
       <span data-l="en">Under review</span>
       <span data-l="zh">审稿中</span>
@@ -196,9 +190,9 @@
 
   <section id="code">
     <h2><span data-l="en">Code and data</span><span data-l="zh">代码与数据</span><span data-l="ja">コードとデータ</span></h2>
-    <p data-l="en">The code is released progressively at <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a>: components are added once they have been cleaned up, documented and verified to reproduce the reported results. The remaining code, the experiment configurations and the demonstration datasets follow once their cleanup is complete.</p>
-    <p data-l="zh">代码在 <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a> 分批发布：各组件在完成清理、编写文档并确认可以复现论文结果之后加入。其余代码、实验配置和示范数据集在清理完成后发布。</p>
-    <p data-l="ja">コードは <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a> で段階的に公開します。各コンポーネントは、整理とドキュメント化を終え、論文の結果を再現できることを確認したものから追加します。残りのコード、実験設定、デモンストレーションデータセットは、整理が完了し次第公開します。</p>
+    <p data-l="en">The code is released progressively at <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a>. The released code runs MAPPO and TEMER on the MPE2 tasks; SMAC, GFootball, the baselines, the ablation variants, the demonstration collection, the demonstration datasets and the checkpoints of the paper's runs will follow (<a href="https://github.com/ZhBF/temer#release-status">release status</a>).</p>
+    <p data-l="zh">代码在 <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a> 分批发布。目前发布的代码可在 MPE2 任务上运行 MAPPO 和 TEMER；SMAC、GFootball、基线方法、消融变体、演示数据收集、演示数据以及论文运行的 checkpoint 将陆续发布（<a href="https://github.com/ZhBF/temer/blob/main/README.zh-CN.md#发布进度">发布进度</a>）。</p>
+    <p data-l="ja">コードは <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a> で段階的に公開します。現在公開しているコードで MPE2 のタスクにおいて MAPPO と TEMER を実行できます。SMAC、GFootball、ベースライン、アブレーション変種、デモンストレーションの収集、デモンストレーションデータ、論文の実行のチェックポイントは順次公開します（<a href="https://github.com/ZhBF/temer/blob/main/README.ja.md#公開状況">公開状況</a>）。</p>
   </section>
 
   <section id="citation">
