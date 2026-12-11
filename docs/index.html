@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,7 @@
       --muted: #59636e;
       --accent: #0969da;
       --border: #d1d9e0;
-      --code-bg: #f6f8fa;
+      --surface: #f6f8fa;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -21,7 +21,7 @@
         --muted: #9198a1;
         --accent: #4493f8;
         --border: #3d444d;
-        --code-bg: #151b23;
+        --surface: #151b23;
       }
     }
     * { box-sizing: border-box; }
@@ -29,69 +29,242 @@
       margin: 0;
       background: var(--bg);
       color: var(--fg);
-      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", "Noto Sans CJK JP", sans-serif;
     }
-    main { max-width: 860px; margin: 0 auto; padding: 48px 16px 64px; }
+    /* Language switching: every translatable element carries data-l; only the active language is shown. */
+    [data-l] { display: none; }
+    html[data-lang="en"] [data-l="en"], html[data-lang="zh"] [data-l="zh"], html[data-lang="ja"] [data-l="ja"] { display: revert; }
+    .langbar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; gap: 4px; padding: 8px 16px; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .langbar button { font: inherit; font-size: 0.9rem; color: var(--muted); background: none; border: 1px solid transparent; border-radius: 6px; padding: 2px 10px; cursor: pointer; }
+    .langbar button[aria-pressed="true"] { color: var(--fg); border-color: var(--border); background: var(--surface); }
+    main { max-width: 880px; margin: 0 auto; padding: 40px 16px 64px; }
     header { text-align: center; margin-bottom: 40px; }
-    h1 { font-size: 1.9rem; line-height: 1.3; margin: 0 0 16px; }
-    h2 { font-size: 1.3rem; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    h1 { font-size: 1.9rem; line-height: 1.3; margin: 0 0 8px; }
+    .acronym { color: var(--muted); margin: 0 0 20px; }
+    h2 { font-size: 1.35rem; margin: 48px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .authors { font-size: 1.1rem; margin: 0; }
     .affiliations { color: var(--muted); font-size: 0.95rem; margin: 4px 0 0; }
-    .venue { color: var(--muted); margin: 12px 0 0; }
+    .status { color: var(--muted); margin: 12px 0 0; }
     .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
-    .links a { border: 1px solid var(--border); border-radius: 6px; padding: 6px 16px; }
-    .todo { color: var(--muted); font-style: italic; }
-    figure { margin: 24px 0; text-align: center; }
-    figure img { max-width: 100%; height: auto; }
-    figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 8px; }
-    pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+    .links a { border: 1px solid var(--border); border-radius: 6px; padding: 6px 18px; }
+    ul { padding-left: 1.4em; }
+    li { margin: 6px 0; }
+    /* Paper figures have white backgrounds; keep them on white in dark mode. */
+    figure { margin: 28px 0; }
+    figure img { display: block; width: 100%; height: auto; background: #ffffff; border-radius: 6px; padding: 8px; }
+    figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 8px; }
+    .equation { overflow-x: auto; text-align: center; font-family: "Times New Roman", Times, serif; font-size: 1.15rem; margin: 16px 0; white-space: nowrap; }
+    .equation i { font-style: italic; }
+    .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.9em; }
+    .frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 4px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+    th { background: var(--surface); }
+    .table-wrap { overflow-x: auto; }
+    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
+    @media (max-width: 600px) { h1 { font-size: 1.45rem; } .equation { font-size: 1rem; } }
     footer { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 56px; }
   </style>
 </head>
 <body>
+<nav class="langbar" aria-label="Language">
+  <button type="button" data-set-lang="en">EN</button>
+  <button type="button" data-set-lang="zh">中文</button>
+  <button type="button" data-set-lang="ja">日本語</button>
+</nav>
+
 <main>
   <header>
     <h1>Joint State-Transition Guidance for Cooperative Multi-Agent Reinforcement Learning from Action-Free Demonstrations</h1>
+    <p class="acronym"><b>TEMER</b>: Transition-Enhanced Multi-agent reinforcement learning with Entity Representations</p>
     <p class="authors">Baofeng Zhang<sup>1</sup>, Keisuke Fujii<sup>1,2</sup></p>
-    <p class="affiliations"><sup>1</sup>Graduate School of Informatics, Nagoya University &nbsp; <sup>2</sup>Center for Advanced Intelligence Project, RIKEN</p>
-    <p class="venue todo">TODO: venue / status</p>
+    <p class="affiliations">
+      <span data-l="en"><sup>1</sup>Graduate School of Informatics, Nagoya University &nbsp; <sup>2</sup>Center for Advanced Intelligence Project, RIKEN</span>
+      <span data-l="zh"><sup>1</sup>名古屋大学 信息学研究科 &nbsp; <sup>2</sup>理化学研究所 革新智能统合研究中心（AIP）</span>
+      <span data-l="ja"><sup>1</sup>名古屋大学 大学院情報学研究科 &nbsp; <sup>2</sup>理化学研究所 革新知能統合研究センター（AIP）</span>
+    </p>
+    <p class="status">
+      <span data-l="en">Under review</span>
+      <span data-l="zh">审稿中</span>
+      <span data-l="ja">査読中</span>
+    </p>
     <nav class="links">
-      <a href="#">Paper (TODO)</a>
-      <a href="https://github.com/ZhBF/temer">Code</a>
-      <a href="#citation">BibTeX</a>
+      <a href="https://github.com/ZhBF/temer"><span data-l="en">Code</span><span data-l="zh">代码</span><span data-l="ja">コード</span></a>
+      <a href="#citation"><span data-l="en">Citation</span><span data-l="zh">引用</span><span data-l="ja">引用</span></a>
     </nav>
   </header>
 
   <section id="abstract">
-    <h2>Abstract</h2>
-    <p class="todo">TODO: final abstract.</p>
+    <h2><span data-l="en">Abstract</span><span data-l="zh">摘要</span><span data-l="ja">概要</span></h2>
+    <p data-l="en">Learning coordinated policies efficiently within a limited interaction budget is challenging when environment rewards provide insufficient feedback, as with sparse or delayed rewards. Demonstrations can guide exploration, but their actions are often unavailable or incompatible with the learner's action space. We propose TEMER, a centralized training with decentralized execution framework for cooperative multi-agent reinforcement learning from action-free demonstrations. Using a single centralized discriminator over consecutive global-state transitions, TEMER retains joint multi-agent structure and outputs a bounded, zero-centered, horizon-normalized auxiliary reward, paired with an entity-centric Transformer encoder. For a fixed representation, we relate the optimal centered reward to triangular discrimination and establish Lipschitz error-stability and suboptimality bounds. Across 14 cooperative tasks from GFootball, MPE2, and SMAC, including 3 sparse-reward variants, we evaluate fixed-budget learning efficiency using demonstrations from a reference policy. TEMER learns significantly faster than MAPPO on 10 tasks and than the action-free baselines GAIfO, DM², and Swarm-LfO on 11 to 12 tasks. Adding transition guidance to the same entity model significantly accelerates learning on 5 tasks, primarily where rewards are sparse or coordinated exploration is difficult, while the entity representation accounts for the gains on other tasks. Controlled synthetic experiments further show that TEMER's single discriminator distinguishes joint transition structure that single-agent observation discriminators cannot.</p>
+    <p data-l="zh">当环境奖励提供的反馈不足（例如奖励稀疏或延迟）时，在有限的交互预算内高效学习协作策略是一项挑战。示范数据可以引导探索，但示范中的动作往往无法获得，或与学习者的动作空间不兼容。我们提出 TEMER，一个面向无动作示范的合作式多智能体强化学习框架，采用集中式训练、分散式执行。TEMER 使用一个作用于相邻全局状态转移的集中式判别器，保留多智能体的联合结构，并输出有界、以零为中心、按时域归一化的辅助奖励，同时配合以实体为中心的 Transformer 编码器。在表示固定的条件下，我们将最优的中心化奖励与三角判别（triangular discrimination）联系起来，并给出 Lipschitz 误差稳定性界和次优性界。在来自 GFootball、MPE2 和 SMAC 的 14 个合作任务（含 3 个稀疏奖励变体）上，我们使用参考策略产生的示范，评估固定预算下的学习效率。TEMER 在 10 个任务上学习速度显著快于 MAPPO，相对无动作基线 GAIfO、DM² 和 Swarm-LfO，在 11 到 12 个任务上显著更快。在同一实体模型上加入转移引导，在 5 个任务上显著加快了学习，主要是奖励稀疏或协同探索困难的任务；在其他任务上，提升来自实体表示。受控的合成实验进一步表明，TEMER 的单一判别器能够区分仅基于单个智能体观测的判别器无法区分的联合转移结构。</p>
+    <p data-l="ja">環境報酬から得られるフィードバックが不十分な場合（報酬が疎である、または遅延する場合など）、限られた相互作用予算の中で協調方策を効率よく学習することは困難である。デモンストレーションは探索の手がかりとなるが、その行動は入手できないことや、学習者の行動空間と対応しないことが多い。本研究では、行動ラベルのないデモンストレーションから学習する協調型マルチエージェント強化学習のための、集中学習・分散実行フレームワーク TEMER を提案する。TEMER は連続する大域状態の遷移に対する単一の集中型識別器を用いることでマルチエージェントの結合構造を保持し、有界でゼロを中心とし、ホライズンで正規化された補助報酬を出力する。これをエンティティ中心の Transformer エンコーダと組み合わせる。表現を固定した下で、最適な中心化報酬を三角弁別（triangular discrimination）と関係づけ、Lipschitz 誤差安定性と準最適性の上界を示す。GFootball、MPE2、SMAC の 14 の協調タスク（疎報酬の 3 変種を含む）において、参照方策によるデモンストレーションを用い、固定予算下の学習効率を評価した。TEMER は 10 タスクで MAPPO より有意に速く学習し、行動ラベルを用いないベースライン GAIfO、DM²、Swarm-LfO に対しては 11〜12 タスクで有意に速く学習した。同じエンティティモデルに遷移ガイダンスを加えると 5 タスクで学習が有意に加速し、その効果は主に報酬が疎なタスクや協調的な探索が難しいタスクで見られた。その他のタスクでは、改善はエンティティ表現によるものであった。さらに、制御された合成実験により、TEMER の単一の識別器が、単一エージェントの観測に基づく識別器では区別できない結合遷移構造を区別できることを示す。</p>
   </section>
 
   <section id="method">
-    <h2>Method</h2>
-    <p class="todo">TODO: overview of joint state-transition guidance and the entity representation.</p>
-    <!-- <figure><img src="assets/overview.png" alt="TEMER overview"><figcaption>TODO</figcaption></figure> -->
+    <h2><span data-l="en">Method</span><span data-l="zh">方法</span><span data-l="ja">手法</span></h2>
+    <ul data-l="en">
+      <li><b>Joint state-transition guidance.</b> A single centralized discriminator compares consecutive global-state transitions (<i>s<sub>t</sub></i>, <i>s<sub>t+1</sub></i>) of the learner with those of the demonstrations, so the guidance retains the joint multi-agent structure rather than matching each agent's observations separately.</li>
+      <li><b>Bounded, horizon-normalized auxiliary reward.</b> The discriminator output is turned into a bounded, zero-centered reward that is added to the environment reward; its discounted contribution per episode is normalized by the episode horizon.</li>
+      <li><b>Entity-centric Transformer.</b> Observations and global states are encoded as sets of entities, giving permutation-invariant global representations while each actor keeps the identity of the agent it controls.</li>
+    </ul>
+    <ul data-l="zh">
+      <li><b>联合状态转移引导。</b>一个集中式判别器比较学习者与示范数据中相邻全局状态的转移（<i>s<sub>t</sub></i>, <i>s<sub>t+1</sub></i>），因此引导信号保留了多智能体的联合结构，而不是对每个智能体的观测分别做匹配。</li>
+      <li><b>有界、按时域归一化的辅助奖励。</b>判别器输出被转换为有界、以零为中心的奖励并加到环境奖励上，其在每个回合内的折扣累计贡献按回合时域归一化。</li>
+      <li><b>以实体为中心的 Transformer。</b>观测和全局状态被编码为实体集合，得到置换不变的全局表示，同时每个 actor 保留其所控制智能体的身份信息。</li>
+    </ul>
+    <ul data-l="ja">
+      <li><b>結合状態遷移ガイダンス。</b>単一の集中型識別器が、学習者とデモンストレーションの連続する大域状態の遷移（<i>s<sub>t</sub></i>, <i>s<sub>t+1</sub></i>）を比較します。各エージェントの観測を個別に照合するのではなく、マルチエージェントの結合構造を保ったままガイダンスを与えます。</li>
+      <li><b>有界でホライズン正規化された補助報酬。</b>識別器の出力を有界でゼロを中心とする報酬に変換して環境報酬に加えます。エピソードあたりの割引累積寄与はエピソードのホライズンで正規化されます。</li>
+      <li><b>エンティティ中心の Transformer。</b>観測と大域状態をエンティティの集合として符号化して順列不変な大域表現を得つつ、各アクターは自身が制御するエージェントの識別情報を保持します。</li>
+    </ul>
+
+    <figure>
+      <img src="assets/framework.png" alt="TEMER framework overview" loading="lazy">
+      <figcaption>
+        <span data-l="en">Overview of TEMER. During centralized training, decentralized actors interact with the environment, the centralized critic supports policy optimization, and the transition discriminator distinguishes demonstration transitions from policy transitions. During decentralized execution, each agent retains only its recurrent actor and local entity encoder.</span>
+        <span data-l="zh">TEMER 框架概览。集中式训练时，分散的 actor 与环境交互，集中式 critic 支持策略优化，转移判别器区分示范转移与策略转移。分散式执行时，每个智能体只保留自己的循环 actor 和局部实体编码器。</span>
+        <span data-l="ja">TEMER の概要。集中学習では、分散化されたアクターが環境と相互作用し、集中型クリティックが方策最適化を支え、遷移識別器がデモンストレーションの遷移と方策の遷移を識別します。分散実行時には、各エージェントは自身の再帰型アクターと局所エンティティエンコーダのみを保持します。</span>
+      </figcaption>
+    </figure>
+
+    <p data-l="en">The discriminator output <i>d</i><sub>ψ</sub> is mapped to a bounded reward that is zero when the discriminator is maximally uncertain, and each agent <i>i</i> receives the integrated reward</p>
+    <p data-l="zh">判别器输出 <i>d</i><sub>ψ</sub> 被映射为有界奖励，判别器完全无法区分时该奖励为零。每个智能体 <i>i</i> 得到的综合奖励为</p>
+    <p data-l="ja">識別器の出力 <i>d</i><sub>ψ</sub> は、識別器が最も不確かなときにゼロとなる有界な報酬に変換され、各エージェント <i>i</i> は次の統合報酬を受け取ります。</p>
+    <div class="equation"><i>r</i><sub><i>t</i></sub><sup>imit</sup> = 2&thinsp;sigmoid(<i>d</i><sub>ψ</sub>(<i>ξ</i><sub><i>t</i></sub>)) − 1 ∈ (−1, 1)</div>
+    <div class="equation"><i>r</i><sub><i>t</i></sub><sup><i>i</i></sup> = <i>r̄</i><sub><i>t</i></sub><sup>env</sup> + <i>α</i>&thinsp;<i>η</i><sub><i>H</i></sub>&thinsp;<i>m</i><sub><i>t</i></sub><sup><i>i</i></sup>&thinsp;<i>r</i><sub><i>t</i></sub><sup>imit</sup>, &emsp; <i>η</i><sub><i>H</i></sub> = <span class="frac"><span>1 − <i>γ</i></span><span>1 − <i>γ</i><sup><i>H</i></sup></span></span></div>
+    <p data-l="en">Here <i>r̄</i><sup>env</sup> is the normalized environment reward, <i>α</i> the guidance coefficient, <i>m</i><sub><i>t</i></sub><sup><i>i</i></sup> ∈ {0, 1} indicates whether the episode of agent <i>i</i> is still running, and <i>H</i> is the episode horizon. The normalization keeps the discounted guidance per episode bounded by <i>α</i> independently of <i>H</i>.</p>
+    <p data-l="zh">其中 <i>r̄</i><sup>env</sup> 为归一化后的环境奖励，<i>α</i> 为引导系数，<i>m</i><sub><i>t</i></sub><sup><i>i</i></sup> ∈ {0, 1} 表示智能体 <i>i</i> 所在回合是否仍在进行，<i>H</i> 为回合时域。该归一化使每个回合内引导信号的折扣累计值以 <i>α</i> 为界，且与 <i>H</i> 无关。</p>
+    <p data-l="ja">ここで <i>r̄</i><sup>env</sup> は正規化された環境報酬、<i>α</i> はガイダンス係数、<i>m</i><sub><i>t</i></sub><sup><i>i</i></sup> ∈ {0, 1} はエージェント <i>i</i> のエピソードが継続中かどうか、<i>H</i> はエピソードのホライズンを表します。この正規化により、エピソードあたりのガイダンスの割引累積値は <i>H</i> によらず <i>α</i> で抑えられます。</p>
+
+    <figure>
+      <img src="assets/networks.png" alt="Entity-centric Transformer architecture" loading="lazy">
+      <figcaption>
+        <span data-l="en">Entity-centric Transformer. Type-specific linear projections map heterogeneous entity features to a common width, and a Transformer without positional encodings models interactions among valid entities. The actor uses the contextualized self token; the critic and discriminator use masked mean pooling. The three networks share the same design but use separate parameters.</span>
+        <span data-l="zh">以实体为中心的 Transformer。按实体类型的线性投影把异构的实体特征映射到统一维度，再由不带位置编码的 Transformer 建模有效实体之间的交互。actor 使用经过上下文编码的自身 token；critic 和判别器使用带掩码的平均池化。三个网络结构相同，但参数各自独立。</span>
+        <span data-l="ja">エンティティ中心の Transformer。エンティティの種類ごとの線形射影で異種の特徴を共通の次元に写し、位置エンコーディングを持たない Transformer で有効なエンティティ間の相互作用をモデル化します。アクターは文脈化された自己トークンを用い、クリティックと識別器はマスク付き平均プーリングを用います。3 つのネットワークは同じ設計で、パラメータはそれぞれ独立です。</span>
+      </figcaption>
+    </figure>
   </section>
 
   <section id="results">
-    <h2>Results</h2>
-    <p class="todo">TODO: benchmark suites, main learning curves and summary table.</p>
+    <h2><span data-l="en">Results</span><span data-l="zh">实验结果</span><span data-l="ja">実験結果</span></h2>
+    <p data-l="en">We evaluate fixed-budget learning efficiency (normalized area under the learning curve, five seeds) on 14 cooperative tasks, with demonstrations from a reference policy.</p>
+    <p data-l="zh">我们在 14 个合作任务上评估固定预算下的学习效率（学习曲线的归一化面积 AUC，5 个随机种子），示范数据来自一个参考策略。</p>
+    <p data-l="ja">参照方策から得たデモンストレーションを用い、14 の協調タスクで固定予算下の学習効率（学習曲線の正規化面積 AUC、5 シード）を評価しました。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span data-l="en">Benchmark</span><span data-l="zh">基准</span><span data-l="ja">ベンチマーク</span></th>
+            <th><span data-l="en">Tasks</span><span data-l="zh">任务</span><span data-l="ja">タスク</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>GFootball</td><td>3vs1, passshoot, runpassshoot</td></tr>
+          <tr><td>MPE2</td><td>simple_spread, simple_line, simple_formation, simple_spread-sparse</td></tr>
+          <tr><td>SMAC</td><td>3m, 8m, 3s_vs_3z, 5m_vs_6m, 25m, 3m-sparse, 8m-sparse</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul data-l="en">
+      <li>TEMER learns significantly faster than MAPPO on 10 tasks, and than the action-free baselines GAIfO, DM² and Swarm-LfO on 11 to 12 tasks.</li>
+      <li>Adding transition guidance to the same entity model significantly accelerates learning on 5 tasks, primarily where rewards are sparse or coordinated exploration is difficult; on other tasks, the entity representation accounts for the gains.</li>
+      <li>In controlled synthetic experiments, TEMER's single discriminator distinguishes joint transition structure that single-agent observation discriminators cannot.</li>
+    </ul>
+    <ul data-l="zh">
+      <li>TEMER 在 10 个任务上学习速度显著快于 MAPPO，相对无动作基线 GAIfO、DM² 和 Swarm-LfO，在 11 到 12 个任务上显著更快。</li>
+      <li>在同一实体模型上加入转移引导，在 5 个任务上显著加快了学习，主要是奖励稀疏或协同探索困难的任务；在其他任务上，提升来自实体表示。</li>
+      <li>受控的合成实验表明，TEMER 的单一判别器能够区分仅基于单个智能体观测的判别器无法区分的联合转移结构。</li>
+    </ul>
+    <ul data-l="ja">
+      <li>TEMER は 10 タスクで MAPPO より有意に速く学習し、行動ラベルを用いないベースライン GAIfO、DM²、Swarm-LfO に対しては 11〜12 タスクで有意に速く学習しました。</li>
+      <li>同じエンティティモデルに遷移ガイダンスを加えると 5 タスクで学習が有意に加速し、主に報酬が疎なタスクや協調的な探索が難しいタスクで効果が見られました。その他のタスクでは、改善はエンティティ表現によるものでした。</li>
+      <li>制御された合成実験では、TEMER の単一の識別器が、単一エージェントの観測に基づく識別器では区別できない結合遷移構造を区別できることを示しました。</li>
+    </ul>
+    <figure>
+      <img src="assets/main_curves.png" alt="Training curves of MAPPO, GAIfO, DM2, Swarm-LfO and TEMER on 14 tasks" loading="lazy">
+      <figcaption>
+        <span data-l="en">Training curves of MAPPO, the action-free baselines GAIfO, DM² and Swarm-LfO, and TEMER on all 14 tasks: mean environment reward per environment step over five seeds; shaded regions show one standard deviation. The curve of Swarm-LfO starts with its random-exploration phase.</span>
+        <span data-l="zh">MAPPO、无动作基线 GAIfO、DM²、Swarm-LfO 以及 TEMER 在全部 14 个任务上的训练曲线：每个环境步的平均环境奖励，5 个种子的均值；阴影为一个标准差。Swarm-LfO 的曲线从其随机探索阶段开始。</span>
+        <span data-l="ja">全 14 タスクにおける MAPPO、行動ラベルを用いないベースライン GAIfO、DM²、Swarm-LfO、および TEMER の学習曲線：環境ステップあたりの平均環境報酬（5 シードの平均）。陰影は標準偏差 1 つ分を表します。Swarm-LfO の曲線はランダム探索フェーズから始まります。</span>
+      </figcaption>
+    </figure>
   </section>
 
   <section id="code">
-    <h2>Code and data</h2>
-    <p>The code is released progressively at <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a>.
-      Components are added once they have been cleaned up and verified; the experiment configurations and the demonstration datasets follow once their cleanup is complete.</p>
+    <h2><span data-l="en">Code and data</span><span data-l="zh">代码与数据</span><span data-l="ja">コードとデータ</span></h2>
+    <p data-l="en">The code is released progressively at <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a>: components are added once they have been cleaned up, documented and verified to reproduce the reported results. The remaining code, the experiment configurations and the demonstration datasets follow once their cleanup is complete.</p>
+    <p data-l="zh">代码在 <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a> 分批发布：各组件在完成清理、编写文档并确认可以复现论文结果之后加入。其余代码、实验配置和示范数据集在清理完成后发布。</p>
+    <p data-l="ja">コードは <a href="https://github.com/ZhBF/temer">github.com/ZhBF/temer</a> で段階的に公開します。各コンポーネントは、整理とドキュメント化を終え、論文の結果を再現できることを確認したものから追加します。残りのコード、実験設定、デモンストレーションデータセットは、整理が完了し次第公開します。</p>
   </section>
 
   <section id="citation">
-    <h2>Citation</h2>
-    <pre><code>TODO: BibTeX entry</code></pre>
+    <h2><span data-l="en">Citation</span><span data-l="zh">引用</span><span data-l="ja">引用</span></h2>
+<pre><code>@article{zhang2026temer,
+  title  = {Joint State-Transition Guidance for Cooperative Multi-Agent Reinforcement Learning from Action-Free Demonstrations},
+  author = {Zhang, Baofeng and Fujii, Keisuke},
+  note   = {Under review},
+  year   = {2026}
+}</code></pre>
   </section>
 
-  <footer>Released under the MIT License.</footer>
+  <footer>
+    <span data-l="en">Released under the MIT License.</span>
+    <span data-l="zh">以 MIT 许可证发布。</span>
+    <span data-l="ja">MIT ライセンスのもとで公開しています。</span>
+  </footer>
 </main>
+
+<script>
+  // Language selection order: ?lang= parameter, then the stored choice, then the browser language; English otherwise.
+  (function () {
+    const supported = ["en", "zh", "ja"];
+    const htmlLang = { en: "en", zh: "zh-CN", ja: "ja" };
+
+    function readStoredLanguage() {
+      try { return localStorage.getItem("temer-lang"); } catch (error) { return null; }
+    }
+
+    function storeLanguage(lang) {
+      try { localStorage.setItem("temer-lang", lang); } catch (error) { /* storage unavailable: choice is not remembered */ }
+    }
+
+    function browserLanguage() {
+      const preferred = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]);
+      for (const tag of preferred) {
+        const base = tag.toLowerCase().split("-")[0];
+        if (supported.includes(base)) return base;
+      }
+      return "en";
+    }
+
+    function applyLanguage(lang) {
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = htmlLang[lang];
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button.dataset.setLang === lang));
+      });
+    }
+
+    const requested = new URLSearchParams(location.search).get("lang");
+    const stored = readStoredLanguage();
+    const initial = supported.includes(requested) ? requested : (supported.includes(stored) ? stored : browserLanguage());
+    applyLanguage(initial);
+
+    document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const lang = button.dataset.setLang;
+        applyLanguage(lang);
+        storeLanguage(lang);
+        const url = new URL(location.href);
+        url.searchParams.set("lang", lang);
+        history.replaceState(null, "", url);
+      });
+    });
+  })();
+</script>
 </body>
 </html>
