@@ -70,7 +70,7 @@ class DiscriminatorTrainer:
         self.optimizer = torch.optim.Adam(discriminator.parameters(), lr=config.learning_rate, eps=adam_epsilon)
 
     def update(self, policy_batch: dict[str, torch.Tensor], expert_batch: dict[str, torch.Tensor]) -> dict[str, float]:
-        """One gradient step on 0.5 * (BCE(policy, 0) + BCE(demonstration, 1)); batches have equal size."""
+        """One gradient step on 0.5 * (BCE(policy, 0) + BCE(demonstration, 1)) on equal-size batches (= L_D / 2)."""
         policy_logits = self.discriminator(policy_batch)
         expert_logits = self.discriminator(expert_batch)
         policy_loss = F.binary_cross_entropy_with_logits(policy_logits, torch.zeros_like(policy_logits))

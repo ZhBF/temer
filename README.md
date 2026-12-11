@@ -69,22 +69,56 @@ with demonstrations from a reference policy:
 ## Release status
 
 The code is released progressively: components are added once they have been cleaned up, documented and verified
-to reproduce the reported results. The remaining code, the experiment configurations and the demonstration datasets
-follow once their cleanup is complete.
+to reproduce the paper's runs exactly. The released code runs only MAPPO and TEMER.
 
 | Component | Status |
 |---|---|
-| Environment adapters (GFootball, MPE2, SMAC, SMACv2, VMAS) | planned |
-| Entity and vector encoders, recurrent actors and critic | planned |
-| MAPPO trainer | planned |
-| Transition discriminator and auxiliary reward | planned |
-| Demonstration collection and episode archive | planned |
-| Experiment configurations | planned |
-| Demonstration datasets | planned |
+| Entity and vector encoders, recurrent actor and critic, MAPPO trainer | released |
+| Transition discriminator and bounded, horizon-normalized guidance reward | released |
+| MPE2 adapter and configurations (simple_spread, simple_line, simple_formation, simple_spread-sparse) | released |
+| MPE2 demonstration datasets (action-free) | prepared; published together with the SMAC and GFootball datasets |
+| SMAC and GFootball adapters, configurations and demonstration datasets | planned |
 
-## Installation and usage
+Equivalence with the code that produced the paper's results is documented in [docs/equivalence.md](docs/equivalence.md).
 
-Installation instructions and commands for training, evaluation and demonstration collection will be added together with the corresponding code.
+## Installation
+
+Python 3.10. The pinned versions are those of the environment that produced the paper's results.
+
+```bash
+git clone https://github.com/ZhBF/temer.git
+cd temer
+pip install -e .
+```
+
+TEMER needs the MPE2 demonstration files in `data/mpe2/` (see [data/README.md](data/README.md)). They will be published on the
+[release page](https://github.com/ZhBF/temer/releases) together with the demonstrations of the other benchmarks; MAPPO runs without them.
+
+## Usage
+
+Run from the repository root (paths in configurations are relative to it). Each configuration in `configs/mpe2/<task>/`
+is the paper's setting with seed 0; change `seed` and `output_dir` for other seeds and `device` (`cuda` or `cpu`) as needed.
+
+```bash
+# Train TEMER or MAPPO
+python -m temer.cli train --config configs/mpe2/simple_spread/temer.yaml
+python -m temer.cli train --config configs/mpe2/simple_spread/mappo.yaml
+
+# Resume an interrupted run
+python -m temer.cli train --config configs/mpe2/simple_spread/temer.yaml --resume runs/mpe2/simple_spread/temer/seed0/checkpoint_latest.pt
+
+# Greedy evaluation as in the paper (1000 episodes, 8 environments, environment seed = the run's seed)
+python -m temer.cli eval --config configs/mpe2/simple_spread/temer.yaml \
+    --checkpoint runs/mpe2/simple_spread/temer/seed0/checkpoint.pt \
+    --output-dir runs/mpe2/simple_spread/temer/seed0/eval --num-episodes 1000 --num-envs 8 --seed 0
+
+# Tests (test_reference_values compares the first training updates with the paper code and takes a few minutes)
+python -m unittest discover tests
+```
+
+A run writes `metrics.jsonl` (one record per update; `environment_reward` is the mean environment reward per agent
+and environment step, the quantity of the paper's training curves), `checkpoint_latest.pt`, snapshots at every 10% of
+the budget and `checkpoint.pt`.
 
 ## Citation
 

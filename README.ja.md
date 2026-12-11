@@ -67,22 +67,52 @@ $$r_t^i = \bar r_t^{\mathrm{env}} + \alpha\,\eta_H\, m_t^i\, r_t^{\mathrm{imit}}
 
 ## 公開状況
 
-コードは段階的に公開します。各コンポーネントは、整理とドキュメント化を終え、論文の結果を再現できることを確認したものから追加します。
-残りのコード、実験設定、デモンストレーションデータセットは、整理が完了し次第公開します。
+コードは段階的に公開します。各コンポーネントは、整理とドキュメント化を終え、論文の実行結果を完全に再現できることを確認したものから追加します。現在公開しているコードで実行できるのは MAPPO と TEMER のみです。
 
 | コンポーネント | 状況 |
 |---|---|
-| 環境アダプタ（GFootball、MPE2、SMAC、SMACv2、VMAS） | 予定 |
-| エンティティ／ベクトルエンコーダ、再帰型アクターとクリティック | 予定 |
-| MAPPO トレーナー | 予定 |
-| 遷移識別器と補助報酬 | 予定 |
-| デモンストレーション収集とエピソードアーカイブ | 予定 |
-| 実験設定 | 予定 |
-| デモンストレーションデータセット | 予定 |
+| エンティティ／ベクトルエンコーダ、再帰型アクターとクリティック、MAPPO トレーナー | 公開済み |
+| 遷移識別器と、有界でホライズン正規化されたガイダンス報酬 | 公開済み |
+| MPE2 アダプタと設定（simple_spread、simple_line、simple_formation、simple_spread-sparse） | 公開済み |
+| MPE2 デモンストレーションデータ（行動ラベルなし） | 整理済み。SMAC と GFootball のデータと一緒に公開予定 |
+| SMAC と GFootball のアダプタ、設定、デモンストレーションデータ | 予定 |
 
-## インストールと使い方
+論文の結果を生成したコードとの等価性の検証は [docs/equivalence.md](docs/equivalence.md) を参照してください。
 
-インストール手順、および学習・評価・デモンストレーション収集のコマンドは、対応するコードの公開とあわせて追加します。
+## インストール
+
+Python 3.10 が必要です。固定している依存バージョンは、論文の結果を生成した環境のものです。
+
+```bash
+git clone https://github.com/ZhBF/temer.git
+cd temer
+pip install -e .
+```
+
+TEMER には `data/mpe2/` に置く MPE2 のデモンストレーションデータが必要です（[data/README.md](data/README.md) 参照）。他のベンチマークのデータと一緒に [Releases ページ](https://github.com/ZhBF/temer/releases) で公開予定です。MAPPO はデータなしで実行できます。
+
+## 使い方
+
+リポジトリのルートで実行します（設定内のパスはルートからの相対パスです）。`configs/mpe2/<task>/` の各設定は論文の設定（シード 0）です。他のシードでは `seed` と `output_dir` を、必要に応じて `device`（`cuda` または `cpu`）を変更してください。
+
+```bash
+# TEMER または MAPPO の学習
+python -m temer.cli train --config configs/mpe2/simple_spread/temer.yaml
+python -m temer.cli train --config configs/mpe2/simple_spread/mappo.yaml
+
+# 中断した学習の再開
+python -m temer.cli train --config configs/mpe2/simple_spread/temer.yaml --resume runs/mpe2/simple_spread/temer/seed0/checkpoint_latest.pt
+
+# 論文と同じ貪欲評価（1000 エピソード、8 環境、環境シードはその実行の学習シード）
+python -m temer.cli eval --config configs/mpe2/simple_spread/temer.yaml \
+    --checkpoint runs/mpe2/simple_spread/temer/seed0/checkpoint.pt \
+    --output-dir runs/mpe2/simple_spread/temer/seed0/eval --num-episodes 1000 --num-envs 8 --seed 0
+
+# テスト（test_reference_values は最初の学習更新を論文のコードの結果と比較します。数分かかります）
+python -m unittest discover tests
+```
+
+各実行は `metrics.jsonl`（更新ごとに 1 レコード。`environment_reward` はエージェント・環境ステップあたりの平均環境報酬で、論文の学習曲線の量）、`checkpoint_latest.pt`、予算の 10% ごとのスナップショット、最終の `checkpoint.pt` を出力します。
 
 ## 引用
 

@@ -1,0 +1,253 @@
+{
+ "configs": {
+  "simple_formation/mappo": [
+   {
+    "actor_grad_norm": 0.15841653893391291,
+    "critic_grad_norm": 1.052657856543859,
+    "entropy": 1.6049568891525268,
+    "environment_reward": -0.8310916423797607,
+    "episode_return": -20.77728902362287,
+    "importance_ratio": 0.997658125559489,
+    "policy_loss": -0.008596110198646775,
+    "total_reward": -0.8310916423797607,
+    "value_loss": 0.7157771348953247
+   },
+   {
+    "actor_grad_norm": 0.1282574901978175,
+    "critic_grad_norm": 1.6842077573140461,
+    "entropy": 1.5932241519292196,
+    "environment_reward": -0.7164187431335449,
+    "episode_return": -17.910469979047775,
+    "importance_ratio": 0.9999378840128581,
+    "policy_loss": -0.005793961488408901,
+    "total_reward": -0.7164187431335449,
+    "value_loss": 0.6173647999763489
+   }
+  ],
+  "simple_formation/temer": [
+   {
+    "actor_grad_norm": 0.09620198210080465,
+    "critic_grad_norm": 1.077468361457189,
+    "discriminator_accuracy": 0.5037499666213989,
+    "discriminator_grad_norm": 2.6760919094085693,
+    "discriminator_loss": 0.893063485622406,
+    "entropy": 1.607508365313212,
+    "environment_reward": -0.7765796184539795,
+    "episode_return": -19.41449041478336,
+    "guidance_reward": 0.017241813242435455,
+    "guidance_reward_abs_mean": 0.38063275814056396,
+    "guidance_reward_std": 0.44376808404922485,
+    "horizon_normalization": 0.04145874637077792,
+    "importance_ratio": 0.9995973348617554,
+    "policy_loss": -0.004081109167076669,
+    "total_reward": -0.7763651013374329,
+    "value_loss": 0.543141798178355
+   },
+   {
+    "actor_grad_norm": 0.13263761401176452,
+    "critic_grad_norm": 3.6092920819918315,
+    "discriminator_accuracy": 0.5074999928474426,
+    "discriminator_grad_norm": 2.4209086894989014,
+    "discriminator_loss": 0.8328131437301636,
+    "entropy": 1.5953482627868651,
+    "environment_reward": -0.7225131988525391,
+    "episode_return": -18.062830785289407,
+    "guidance_reward": -0.0033387995790690184,
+    "guidance_reward_abs_mean": 0.3301149010658264,
+    "guidance_reward_std": 0.38346704840660095,
+    "horizon_normalization": 0.04145874637077792,
+    "importance_ratio": 0.9983618100484212,
+    "policy_loss": -0.0066104898904451185,
+    "total_reward": -0.7225548028945923,
+    "value_loss": 0.7505277693271637
+   }
+  ],
+  "simple_line/mappo": [
+   {
+    "actor_grad_norm": 0.1508434921503067,
+    "critic_grad_norm": 0.8029686649640401,
+    "entropy": 1.604011336962382,
+    "environment_reward": -0.8846768140792847,
+    "episode_return": -22.116920166648924,
+    "importance_ratio": 0.9993293166160584,
+    "policy_loss": -0.008163159149388359,
+    "total_reward": -0.8846768140792847,
+    "value_loss": 0.7010270476341247
+   },
+   {
+    "actor_grad_norm": 0.17057045499483744,
+    "critic_grad_norm": 1.9361005942026774,
+    "entropy": 1.5915526072184245,
+    "environment_reward": -0.7676886916160583,
+    "episode_return": -19.192217637319118,
+    "importance_ratio": 0.9995431025822957,
+    "policy_loss": -0.007757570659819398,
+    "total_reward": -0.7676886916160583,
+    "value_loss": 0.8004913131395975
+   }
+  ],
+  "simple_line/temer": [
+   {
+    "actor_grad_norm": 0.09837143321832022,
+    "critic_grad_norm": 1.2232304255167643,
+    "discriminator_accuracy": 0.48625001311302185,
+    "discriminator_grad_norm": 2.4780545234680176,
+    "discriminator_loss": 0.8918051719665527,
+    "entropy": 1.6075273036956788,
+    "environment_reward": -0.8624050617218018,
+    "episode_return": -21.56012676539831,
+    "guidance_reward": -0.007271234877407551,
+    "guidance_reward_abs_mean": 0.3617258369922638,
+    "guidance_reward_std": 0.4218329191207886,
+    "horizon_normalization": 0.04145874637077792,
+    "importance_ratio": 0.9996419707934062,
+    "policy_loss": -0.004451706728587605,
+    "total_reward": -0.8624956011772156,
+    "value_loss": 0.6246446013450623
+   },
+   {
+    "actor_grad_norm": 0.11979978332916895,
+    "critic_grad_norm": 4.114609388510386,
+    "discriminator_accuracy": 0.4293749928474426,
+    "discriminator_grad_norm": 3.1262009143829346,
+    "discriminator_loss": 0.938896656036377,
+    "entropy": 1.5982720375061035,
+    "environment_reward": -0.8096574544906616,
+    "episode_return": -20.241436529904604,
+    "guidance_reward": 0.05927867069840431,
+    "guidance_reward_abs_mean": 0.33402085304260254,
+    "guidance_reward_std": 0.3892955780029297,
+    "horizon_normalization": 0.04145874637077792,
+    "importance_ratio": 0.9987491647402446,
+    "policy_loss": -0.006704625197375928,
+    "total_reward": -0.8089202046394348,
+    "value_loss": 0.7821341633796692
+   }
+  ],
+  "simple_spread/mappo": [
+   {
+    "actor_grad_norm": 0.16569988032182056,
+    "critic_grad_norm": 0.8241131683190663,
+    "entropy": 1.606037402153015,
+    "environment_reward": -3.065838098526001,
+    "episode_return": -76.64595028199255,
+    "importance_ratio": 1.0002418359120686,
+    "policy_loss": -0.010199839251322906,
+    "total_reward": -3.065838098526001,
+    "value_loss": 0.6738764921824137
+   },
+   {
+    "actor_grad_norm": 0.14614925334850948,
+    "critic_grad_norm": 1.6697476585706075,
+    "entropy": 1.5980470339457193,
+    "environment_reward": -3.177532911300659,
+    "episode_return": -79.43832259997725,
+    "importance_ratio": 1.0011579434076945,
+    "policy_loss": -0.008770852634295067,
+    "total_reward": -3.177532911300659,
+    "value_loss": 0.8019654313723247
+   }
+  ],
+  "simple_spread/temer": [
+   {
+    "actor_grad_norm": 0.12699392437934875,
+    "critic_grad_norm": 1.1171440998713176,
+    "discriminator_accuracy": 0.515625,
+    "discriminator_grad_norm": 2.406343698501587,
+    "discriminator_loss": 0.8548734188079834,
+    "entropy": 1.6073280731836954,
+    "environment_reward": -3.212070941925049,
+    "episode_return": -80.30177394673228,
+    "guidance_reward": -0.004880374763160944,
+    "guidance_reward_abs_mean": 0.360062837600708,
+    "guidance_reward_std": 0.41572821140289307,
+    "horizon_normalization": 0.04145874637077792,
+    "importance_ratio": 0.9997868418693543,
+    "policy_loss": -0.005549285287089371,
+    "total_reward": -3.2121317386627197,
+    "value_loss": 0.6091265281041464
+   },
+   {
+    "actor_grad_norm": 0.12327355941136678,
+    "critic_grad_norm": 3.3423300544420878,
+    "discriminator_accuracy": 0.512499988079071,
+    "discriminator_grad_norm": 2.1478915214538574,
+    "discriminator_loss": 0.8003637194633484,
+    "entropy": 1.596826934814453,
+    "environment_reward": -3.0308659076690674,
+    "episode_return": -75.77164756506681,
+    "guidance_reward": -0.052975721657276154,
+    "guidance_reward_abs_mean": 0.31258776783943176,
+    "guidance_reward_std": 0.36383962631225586,
+    "horizon_normalization": 0.04145874637077792,
+    "importance_ratio": 1.000361164410909,
+    "policy_loss": -0.0065485430504971616,
+    "total_reward": -3.031524896621704,
+    "value_loss": 0.7692122618357341
+   }
+  ],
+  "simple_spread_sparse/mappo": [
+   {
+    "actor_grad_norm": 0.1428167700767517,
+    "critic_grad_norm": 0.7502074052890142,
+    "entropy": 1.6070561726888022,
+    "environment_reward": -3.065838098526001,
+    "episode_return": -76.64595028199255,
+    "importance_ratio": 0.9986202796300252,
+    "policy_loss": -0.008721145424267244,
+    "total_reward": -3.065838098526001,
+    "value_loss": 0.6407866716384888
+   },
+   {
+    "actor_grad_norm": 0.13110485225915908,
+    "critic_grad_norm": 1.2254023830095926,
+    "entropy": 1.5983865022659303,
+    "environment_reward": -3.231041669845581,
+    "episode_return": -80.7760438658297,
+    "importance_ratio": 0.9983386754989624,
+    "policy_loss": -0.00814725116860231,
+    "total_reward": -3.231041669845581,
+    "value_loss": 0.4609821140766144
+   }
+  ],
+  "simple_spread_sparse/temer": [
+   {
+    "actor_grad_norm": 0.14168297747770944,
+    "critic_grad_norm": 1.0727211713790894,
+    "discriminator_accuracy": 0.5060096383094788,
+    "discriminator_grad_norm": 1606.8187255859375,
+    "discriminator_loss": 0.8501615524291992,
+    "entropy": 1.6070958137512208,
+    "environment_reward": -3.212070941925049,
+    "episode_return": -80.30177394673228,
+    "guidance_reward": -0.021351300179958344,
+    "guidance_reward_abs_mean": 0.3787234425544739,
+    "guidance_reward_std": 0.4375130534172058,
+    "horizon_normalization": 0.04145874637077792,
+    "importance_ratio": 1.0026792844136556,
+    "policy_loss": -0.0060511546079586274,
+    "total_reward": -3.212336540222168,
+    "value_loss": 0.6465718229611714
+   },
+   {
+    "actor_grad_norm": 0.11079030086596807,
+    "critic_grad_norm": 2.5314685821533205,
+    "discriminator_accuracy": 0.5366586446762085,
+    "discriminator_grad_norm": 4.155219554901123,
+    "discriminator_loss": 0.7774922847747803,
+    "entropy": 1.5956783056259156,
+    "environment_reward": -3.1517174243927,
+    "episode_return": -78.79293978214264,
+    "guidance_reward": -0.05551966652274132,
+    "guidance_reward_abs_mean": 0.3289759159088135,
+    "guidance_reward_std": 0.3842039406299591,
+    "horizon_normalization": 0.04145874637077792,
+    "importance_ratio": 0.9978331287701925,
+    "policy_loss": -0.005444667117670102,
+    "total_reward": -3.1524081230163574,
+    "value_loss": 0.5624814768632252
+   }
+  ]
+ },
+ "description": "First two training updates on CPU (seed 0), produced by the code of the paper's runs."
+}

@@ -1,0 +1,48 @@
+# simple_spread, MAPPO: the paper's setting (seed 0). For other seeds change seed and output_dir.
+algorithm: mappo
+seed: 0
+device: cuda
+output_dir: runs/mpe2/simple_spread/mappo/seed0
+environment:
+  name: mpe2
+  task: simple_spread
+  num_envs: 8
+  reward_scale: 1.0
+  delayed_reward: false
+actor:
+  hidden_dim: 64
+  encoder_layers: 1
+  recurrent_layers: 1
+  learning_rate: 0.0005
+critic:
+  hidden_dim: 64
+  encoder_layers: 1
+  recurrent_layers: 1
+  learning_rate: 0.0005
+mappo:
+  clip_ratio: 0.2
+  ppo_epochs: 15
+  num_mini_batches: 1
+  chunk_length: 10
+  entropy_coefficient: 0.01
+  value_loss_coefficient: 1.0
+  max_grad_norm: 10.0
+  huber_delta: 10.0
+training:
+  num_updates: 2500
+  rollout_horizon: 100
+  gamma: 0.997
+  gae_lambda: 0.95
+  checkpoint_interval_updates: 10
+  log_interval_updates: 100
+  snapshot_fractions:
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.4
+  - 0.5
+  - 0.6
+  - 0.7
+  - 0.8
+  - 0.9
+  - 1.0

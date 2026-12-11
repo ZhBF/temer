@@ -66,22 +66,52 @@ actor 读取经过上下文编码的自身 token；critic 和判别器使用带�
 
 ## 发布进度
 
-代码分批发布：各组件在完成清理、编写文档并确认可以复现论文结果之后加入。
-其余代码、实验配置和示范数据集在清理完成后发布。
+代码分批发布：每个组件在完成整理、文档编写，并验证能与论文运行结果完全一致之后再加入。目前发布的代码只能运行 MAPPO 和 TEMER。
 
 | 组件 | 状态 |
 |---|---|
-| 环境适配器（GFootball、MPE2、SMAC、SMACv2、VMAS） | 计划中 |
-| 实体与向量编码器、循环 actor 与 critic | 计划中 |
-| MAPPO 训练器 | 计划中 |
-| 转移判别器与辅助奖励 | 计划中 |
-| 示范数据采集与回合存档 | 计划中 |
-| 实验配置 | 计划中 |
-| 示范数据集 | 计划中 |
+| 实体编码器与向量编码器、循环 actor 与 critic、MAPPO 训练器 | 已发布 |
+| 状态转移判别器与有界、按时域归一化的引导奖励 | 已发布 |
+| MPE2 环境接口与配置（simple_spread、simple_line、simple_formation、simple_spread-sparse） | 已发布 |
+| MPE2 演示数据（不含动作） | 已整理，将与 SMAC、GFootball 的数据一起发布 |
+| SMAC 与 GFootball 环境接口、配置与演示数据 | 计划中 |
 
-## 安装与使用
+与产生论文结果的代码之间的等价性验证见 [docs/equivalence.md](docs/equivalence.md)。
 
-安装说明以及训练、评估和示范采集的命令将随相应代码一起提供。
+## 安装
+
+需要 Python 3.10。固定的依赖版本即产生论文结果时的环境版本。
+
+```bash
+git clone https://github.com/ZhBF/temer.git
+cd temer
+pip install -e .
+```
+
+TEMER 需要放在 `data/mpe2/` 的 MPE2 演示数据（见 [data/README.md](data/README.md)），将与其他基准的演示数据一起在 [Releases 页面](https://github.com/ZhBF/temer/releases) 发布；MAPPO 不需要演示数据。
+
+## 使用
+
+在仓库根目录下运行（配置中的路径相对于根目录）。`configs/mpe2/<task>/` 下的每个配置都是论文设置、种子为 0；其他种子请修改 `seed` 和 `output_dir`，`device` 可设为 `cuda` 或 `cpu`。
+
+```bash
+# 训练 TEMER 或 MAPPO
+python -m temer.cli train --config configs/mpe2/simple_spread/temer.yaml
+python -m temer.cli train --config configs/mpe2/simple_spread/mappo.yaml
+
+# 从中断处继续训练
+python -m temer.cli train --config configs/mpe2/simple_spread/temer.yaml --resume runs/mpe2/simple_spread/temer/seed0/checkpoint_latest.pt
+
+# 与论文相同的贪心评估（1000 回合、8 个环境、环境种子取该运行的训练种子）
+python -m temer.cli eval --config configs/mpe2/simple_spread/temer.yaml \
+    --checkpoint runs/mpe2/simple_spread/temer/seed0/checkpoint.pt \
+    --output-dir runs/mpe2/simple_spread/temer/seed0/eval --num-episodes 1000 --num-envs 8 --seed 0
+
+# 测试（test_reference_values 将前几次训练更新与论文代码的结果比对，需要几分钟）
+python -m unittest discover tests
+```
+
+每次运行会写出 `metrics.jsonl`（每次更新一条记录；`environment_reward` 是每个智能体每个环境步的平均环境奖励，即论文训练曲线所用的量）、`checkpoint_latest.pt`、每 10% 预算一个快照，以及最终的 `checkpoint.pt`。
 
 ## 引用
 

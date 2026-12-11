@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "temer"
+version = "0.1.0"
+description = "TEMER: joint state-transition guidance for cooperative MARL from action-free demonstrations (MAPPO and TEMER on MPE2)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+# Versions of the environment that produced the paper's results.
+dependencies = [
+  "torch==2.12.1",
+  "numpy==2.2.6",
+  "PyYAML==6.0.3",
+  "mpe2==1.1.0",
+  "pettingzoo==1.24.4",
+  "gymnasium==1.3.0",
+]
+
+[project.scripts]
+temer = "temer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,4 @@
+runs/
+data/**/*.npz
+__pycache__/
+*.egg-info/
