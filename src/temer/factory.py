@@ -99,7 +99,6 @@ def _validate_demonstrations(archive: EpisodeArchive, env_spec: EnvironmentSpec)
         "global_entity_mask": (env_spec.global_state.num_entities,),
         "available_actions": (env_spec.num_agents, env_spec.num_actions),
         "active_agent_mask": (env_spec.num_agents,),
-        "environment_rewards": (env_spec.num_agents,),
     }
     for episode_index, episode in enumerate(archive.episodes):
         for name, expected_shape in expected_shapes.items():

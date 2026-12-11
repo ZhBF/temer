@@ -15,9 +15,7 @@ key prefix `episode_{i:06d}_`, T + 1 observations and T transitions:
 | global_entity_mask    | [T+1, global_entities]                  | valid tokens                                    |
 | available_actions     | [T+1, agents, num_actions]              | action availability                             |
 | active_agent_mask     | [T+1, agents]                           | agents still running                            |
-| environment_rewards   | [T, agents]                             | native environment rewards                      |
 | terminated, truncated | [T]                                     | episode end type of each transition             |
-| success               | []                                      | 1 / 0, or -1 when the task defines no success   |
 
 plus `num_episodes` and string metadata (`metadata_keys`, `metadata_values`). TEMER's discriminator reads only the
 global states and the episode-end flags.
@@ -40,7 +38,6 @@ EPISODE_ARRAY_NAMES = (
     "global_entity_mask",
     "available_actions",
     "active_agent_mask",
-    "environment_rewards",
     "terminated",
     "truncated",
 )
@@ -60,10 +57,8 @@ class EpisodeRecord:
     global_entity_mask: np.ndarray
     available_actions: np.ndarray
     active_agent_mask: np.ndarray
-    environment_rewards: np.ndarray
     terminated: np.ndarray
     truncated: np.ndarray
-    success: bool | None
 
     @property
     def length(self) -> int:
@@ -93,8 +88,6 @@ class EpisodeRecord:
         for array in (self.local_vector, self.local_entities, self.local_entity_types, self.local_entity_mask, self.available_actions):
             if array.shape[1] != num_agents:
                 raise ValueError("episode per-agent arrays must have leading shape (time + 1, agents)")
-        if self.environment_rewards.shape != (self.length, num_agents):
-            raise ValueError("episode environment_rewards must have shape (time, agents)")
         if self.local_entity_types.shape != self.local_entity_mask.shape or self.global_entity_types.shape != self.global_entity_mask.shape:
             raise ValueError("episode entity types must match entity masks")
         if np.any(self.terminated & self.truncated):
@@ -139,9 +132,7 @@ class EpisodeArchive:
             episodes = []
             for index in range(num_episodes):
                 prefix = f"episode_{index:06d}_"
-                success_value = int(archive[prefix + "success"])
-                arrays = {name: archive[prefix + name].copy() for name in EPISODE_ARRAY_NAMES}
-                episodes.append(EpisodeRecord(**arrays, success=None if success_value < 0 else bool(success_value)))
+                episodes.append(EpisodeRecord(**{name: archive[prefix + name].copy() for name in EPISODE_ARRAY_NAMES}))
             metadata = dict(zip(archive["metadata_keys"].tolist(), archive["metadata_values"].tolist()))
         return cls(episodes, metadata)
 
